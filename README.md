@@ -21,6 +21,8 @@ Built by the nonprofit [International Educational Foundation](https://ief-global
 | [`DECODER-AUDIT-D014.md`](DECODER-AUDIT-D014.md) | A worked audit of where our output drifted from classical naming — the most concrete example of how this project checks itself. |
 | [`sources/`](sources/) | Which texts ground which rule, how they are cited, and what we may redistribute. |
 | [`CODE-STATUS.md`](CODE-STATUS.md) | What is actually live in the server, read across from the code side. |
+| [`STATE.md`](STATE.md) | Where each ief-global work stream stands (server, site, wiki, IEF website), with what waits on a ruling. |
+| [`docs/README.md`](docs/README.md) | Index of every design, plan and decision document, and the [working rules](docs/session-rules.md) for contributors' sessions. |
 
 ## The rules this project does not bend
 
