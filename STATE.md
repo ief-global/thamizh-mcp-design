@@ -9,7 +9,7 @@
 > index, then your stream's file. Update your stream's file in the same PR as the change it describes.
 > These repos are public, so nothing private goes in any of these files.
 
-**Last updated:** 2026-11-29 (index and stream files created; see `docs/session-rules.md`)
+**Last updated:** 2026-11-30 (branch flow: push straight to `develop`)
 
 ## Work streams
 
@@ -28,8 +28,7 @@ has its own work going on. Then it gets its own file.
 ## Open questions that cover the whole track
 
 These are in [`docs/session-rules.md`](docs/session-rules.md) under "Open questions for Saran":
-moving the root design documents into `docs/`, the branch flow for build sessions, where ief-web
-decisions live, an internal server name in `CODE-STATUS.md`, and retiring `NEXT-SESSION.md`.
+moving the root design documents into `docs/`, where ief-web decisions live, an internal server name in `CODE-STATUS.md`, and retiring `NEXT-SESSION.md`.
 
 ## Standing decisions (apply to every stream)
 
@@ -39,4 +38,5 @@ decisions live, an internal server name in `CODE-STATUS.md`, and retiring `NEXT-
 | 2026-08-02 | `develop` integrates, `main` is stable, and Saran merges `develop` to `main` | 26 of the first 28 design commits went straight to `main`, so `develop` drifted. Same cadence in every repo |
 | 2026-08-10 | `DECISIONS.md` lives at this repo's root and is append-only | It was hard to find under `thamizh-mcp-builder/references/` |
 | 2026-08-18 | The site's measured numbers live only in `thamizh-ai/src/data/status.json` | Numbers typed into prose drift. `WEBSITE-PLAN.md` §6 |
-| 2026-11-29 | **Session rules** (Saran): the GitHub remote is the golden source; work on branches and merge by PR; no stacked PRs; this repo is the ief-global hub; state split per stream | [`docs/session-rules.md`](docs/session-rules.md) |
+| 2026-11-29 | **Session rules** (Saran): the GitHub remote is the golden source; no stacked PRs; this repo is the ief-global hub; state split per stream | [`docs/session-rules.md`](docs/session-rules.md) |
+| 2026-11-30 | **Push straight to `develop`; keep `develop` in every repo** (Saran). `develop` reaches `main` only by a PR he merges. All five repos now have `main` as their default branch | Saran prefers direct pushes to `develop` over a new branch for every session, with the `develop` → `main` PR as the review step. In `ief-web`, `develop` also runs the preview site he checks before production |

@@ -1,22 +1,23 @@
 # How Claude sessions share work on the ief-global repos
 
 **Status:** working rules, set by Saran on 2026-11-29 for every Claude session (chat, Claude Code
-and Cowork). This page applies them to the five public `ief-global` repos. Rules marked *(Saran)*
+and Cowork); branch flow updated 2026-11-30. This page applies them to the five public `ief-global` repos. Rules marked *(Saran)*
 are his decisions. The rest come from what went wrong on another track and are proposals until he
 says otherwise. Open questions are at the end.
 
 Every session meets in GitHub. This page says which repo holds what, where plans and state live,
 how branches and pull requests work, and how a session reports back.
 
-## Decided (Saran, 2026-11-29)
+## Decided (Saran, 2026-11-29 and 2026-11-30)
 
 | # | Rule |
 |---|---|
-| 1 | **The GitHub remote is the golden source.** Laptop folders are clones for reading and small fixes. Every session works on a branch and merges by pull request |
+| 1 | **The GitHub remote is the golden source.** Laptop folders are clones for reading and small fixes |
 | 2 | **Two tracks, kept apart.** Saran's home software builds live in a separate org. The ief-global track (this page) keeps its own design, decisions and state, and never mixes with the other |
 | 3 | **This repo is the hub** for ief-global: design, architecture and decisions live here, indexed in [`docs/README.md`](README.md) |
 | 4 | **State is split per work stream**, with strict sections: [`STATE.md`](../STATE.md) is an index and each stream has one file in [`state/`](../state/) |
 | 5 | **No stacked PRs.** Saran left this to experience; the reason is under branch rule 3 |
+| 6 | **Push straight to `develop`** (2026-11-30). Sessions commit to the remote `develop` branch, not to a branch of their own. `develop` reaches `main` only through a pull request that Saran merges. `develop` stays in every repo; in `ief-web` it also runs the preview site |
 
 ## The map
 
@@ -28,7 +29,7 @@ how branches and pull requests work, and how a session reports back.
           /                   |                   \
    Remote Control          Laptop               Cloud sessions
    Code sessions           Cowork + Obsidian    Code + Cowork
-   build, test, run        reads the clones     repo work on branches
+   build, test, run        reads the clones     repo work on develop
           \                   |                   /
               GitHub ief-global org (all public)
               thamizh-mcp-design  <- hub: design, decisions, state
@@ -45,7 +46,7 @@ how branches and pull requests work, and how a session reports back.
 | `thamizh-mcp-design` | Design, decisions, roadmap, sources, eval, **and the state of every stream** | `develop` integrates; `main` is stable | Not deployed | `CLAUDE.md`, `README.md` |
 | `thamizh-mcp` | The server: code, cited rule tables, pinned classical texts, tests | `develop` → PR → `main` | No release yet (version 0.1.0) | `CLAUDE.md` (authoritative for code state) |
 | `thamizh-ai` | The thamizh-ai.org site (Astro, static) | `develop` → PR → `main` | A push to `main` deploys the site | `CLAUDE.md` |
-| `thamizh-ai-wiki` | The knowledge base: origin, engineering, LLM layer | `develop` is the default branch | Not deployed | `README.md` |
+| `thamizh-ai-wiki` | The knowledge base: origin, engineering, LLM layer | `develop` → PR → `main` (default branch `main` since 2026-11-30) | Not deployed | `README.md` |
 | `ief-web` | The IEF website (static, English and Tamil) | `develop` deploys a preview; `main` deploys production | A merge to `main` deploys ief-global.org | `CLAUDE.md`, `WORKFLOW.md` |
 
 ## Who works where
@@ -55,7 +56,7 @@ how branches and pull requests work, and how a session reports back.
 | Duet main chat | The task list, routing work, and briefs to other sessions | Decisions and approvals |
 | Duet thamizh-mcp channel | The thamizh-mcp work stream: plans, doc PRs, briefs. The channel that sends a brief owns its follow-up | Rulings, merges and choices |
 | Remote Control Code sessions for `thamizh-mcp` and `thamizh-mcp-design` | Building, testing and running the server; appending decisions | Grammar rulings, merges |
-| Cloud Code and Cowork sessions | Repo work on a branch | Merges |
+| Cloud Code and Cowork sessions | Repo work, pushed to `develop` | Merges |
 | Laptop Cowork | Reading the clones in Obsidian; Saran's own small fixes | Nothing by default |
 | Saran | Grammar rulings, merging PRs, promoting `develop` to `main`, reading the Tamil before anything goes public | |
 
@@ -101,12 +102,16 @@ Rules:
 
 ## Branches and pull requests
 
-1. **`main` is the stable golden source** *(Saran)*; `develop` integrates. Saran promotes `develop`
-   to `main` at milestones. In `ief-web`, promoting is what deploys production, so only Saran does it.
-2. **Work on a branch from the newest `develop`** and open the PR into `develop`. Name it
-   `<stream>/<what>`, like `thamizh-ai/status-refresh`. Today the build session that owns a repo
-   still commits straight to `develop`, as each repo's `CLAUDE.md` says. That stays allowed until
-   Saran rules on open question 2.
+1. **`main` is the stable golden source** *(Saran)*. It changes only through a pull request from
+   `develop` that Saran merges, at milestones. In `ief-web`, that merge deploys production. After
+   each such merge, bring `develop` level with `main`, so GitHub doesn't show `develop` as behind
+   (`ief-web`'s `WORKFLOW.md` does the same). On `develop`:
+   `git merge --ff-only origin/main`, then push.
+2. **Push straight to `develop`** *(Saran, 2026-11-30)*. Don't make a branch of your own. Pull first
+   with `git pull --rebase origin develop`, so other sessions' commits come before yours. If the push
+   is rejected because someone pushed first, pull again and push again. If GitHub refuses you write
+   access to `develop`, push a branch named `<stream>/<what>`, open a pull request into `develop`,
+   and say so in your report.
 3. **No stacked PRs.** If one piece needs another that isn't merged yet, wait for that merge and then
    branch again, or put both pieces in one PR.
    *Why:* GitHub merges a stacked PR into the branch below it and still shows "Merged". On the other
@@ -144,7 +149,7 @@ A Code session can't post into a Duet channel. So its report has to sit where Du
 3. Check open PRs and branches for the files you will touch.
 4. If you can't open a repo, ask for it to be added to your session, rather than handing the reading
    to another session.
-5. Make a branch from `develop` for your work (see branch rule 2).
+5. Check out `develop` and pull it before your first commit (see branch rule 2).
 
 ## Open questions for Saran
 
@@ -152,8 +157,8 @@ A Code session can't post into a Duet channel. So its report has to sit where Du
    the roadmaps sit at the root today. Moving them means updating links in the README, `CLAUDE.md`,
    the code repo, and the site's `status.json`, and pausing appends to `DECISIONS.md` for that PR.
    Proposed: leave them at the root and index them from `docs/README.md`.
-2. **Branch flow for the build sessions.** Keep committing straight to `develop` (today, per each
-   repo's `CLAUDE.md`), or move them to a branch and a PR into `develop`, like everyone else?
+2. ~~Branch flow for the build sessions.~~ **Settled 2026-11-30 (Saran):** every session pushes
+   straight to `develop`; see branch rule 2.
 3. **ief-web decisions.** `ief-web` keeps its own ADR and blueprints in its `docs/`. Keep new ief-web
    decisions there, with an index row here, or write them here?
 4. **`CODE-STATUS.md` names an internal server and port** in its "Shape" section. Reword it to "runs

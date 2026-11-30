@@ -6,7 +6,7 @@
 > comes next, so a session sees the whole stream in one place. Where a line here is copied, the code
 > repo wins.
 
-**Last updated:** 2026-11-29 (new file)
+**Last updated:** 2026-11-30 (design repo promotion PR #24)
 
 ## Status
 
@@ -24,7 +24,7 @@ Read on 2026-11-29 unless the row says otherwise.
 | Everyday sweep (108 words) | Origin 92 correct, 12 honest `unknown`, 2 wrong (காலம், பட்டன்). Formation 26 of 29 in scope decoded, all rebuild (`CODE-STATUS.md`, 2026-11-25) |
 | Pinned classical texts | Tholkappiyam 1,602 நூற்பா, Nannūl 462, from Project Madurai (`thamizh-ai` `status.json`, verified 2026-11-25) |
 | Latest decision | D-031, 2026-11-25: தேவநேயப் பாவாணர் breaks ties; the letter after the பகுதி is the சந்தி |
-| Branches | In both `thamizh-mcp` and this repo, `develop` and `main` hold the same content. Last promotions: code repo PR #38, design repo PR #22, both 2026-11-25 |
+| Branches | In both `thamizh-mcp` and this repo, `develop` and `main` hold the same content. Last promotions: code repo PR #38 (2026-11-25), design repo PR #24 (2026-11-29) |
 | CI and protection | CI runs the suite on every PR; `ci-ok` is the required check on `main`; `main` is PR-only, no force push, no delete (code repo `CLAUDE.md`) |
 | Release | Version 0.1.0. No published release |
 
