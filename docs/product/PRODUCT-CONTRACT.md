@@ -36,6 +36,7 @@ A token-gated REST API on a self-hosted VM, backed by the existing engine.
 
 1. **S2PT is removed** from the alpha, including its use as an origin signal. It is stale; do not
    reintroduce it. Its replacement is a separate source-pinning task (TVA on archive.org is the lead).
+   Expect more honest gaps in origin classification until that lands; do not fill them by guessing.
 2. **Support is visible.** Every resolved claim carries a source reference or an explicit gap.
    Ambiguity is returned, never silently resolved.
 3. **No hidden retention.** No durable storage or logging of words, responses, or bearer tokens.
