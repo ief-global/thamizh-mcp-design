@@ -9,13 +9,13 @@
 > index, then your stream's file. Update your stream's file in the same PR as the change it describes.
 > These repos are public, so nothing private goes in any of these files.
 
-**Last updated:** 2026-11-30 (branch flow: push straight to `develop`)
+**Last updated:** 2026-12-29 (alpha product contract and critic loop added)
 
 ## Work streams
 
 | Stream | File | Status | Plans | Repos |
 |---|---|---|---|---|
-| Server and grammar | [`state/thamizh-mcp.md`](state/thamizh-mcp.md) | 🔄 9 tools, 442 tests, last decision D-031 (2026-11-25). Ruling (b) waits on Saran. No release yet | `DESIGN.md`, `Thamizh-MCP-blueprint.md`, `DECISIONS.md`, roadmaps | `thamizh-mcp`, `thamizh-mcp-design` |
+| Server and grammar | [`state/thamizh-mcp.md`](state/thamizh-mcp.md) | 🔄 9 tools, 442 tests, last decision D-031 (2026-11-25). Alpha API contract drafted 2026-12-29 and awaits Saran's acceptance; ruling (b) waits too. No release yet | `DESIGN.md`, `Thamizh-MCP-blueprint.md`, `DECISIONS.md`, `docs/product/PRODUCT-CONTRACT.md`, roadmaps | `thamizh-mcp`, `thamizh-mcp-design` |
 | thamizh-ai.org site | [`state/thamizh-ai.md`](state/thamizh-ai.md) | ✅ Built and deployed from `main`; numbers match the 2026-11-25 measurements | `WEBSITE-PLAN.md` | `thamizh-ai` |
 | IEF website | [`state/ief-web.md`](state/ief-web.md) | ✅ Live. One change on `develop` not promoted since 2026-08-25 | `ief-web/docs/` | `ief-web` |
 | Knowledge base | [`state/thamizh-ai-wiki.md`](state/thamizh-ai-wiki.md) | ⬜ One commit (2026-07-20), not updated since; some counts are out of date | Its own `README.md` | `thamizh-ai-wiki` |

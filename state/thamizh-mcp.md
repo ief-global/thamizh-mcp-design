@@ -6,13 +6,14 @@
 > comes next, so a session sees the whole stream in one place. Where a line here is copied, the code
 > repo wins.
 
-**Last updated:** 2026-11-30 (design repo promotion PR #24)
+**Last updated:** 2026-12-29 (alpha product contract and critic loop added)
 
 ## Status
 
 🔄 Building. Nine MCP tools and 442 tests (copied 2026-11-29 from the code repo's "Current state
-(2026-11-25)"). The latest decision is D-031 (2026-11-25). Ruling (b) and the Pali question wait on
-Saran. Version 0.1.0, no release yet.
+(2026-11-25)"). The latest decision is D-031 (2026-11-25). An alpha API product contract was drafted
+2026-12-29 and awaits Saran's acceptance (`docs/product/PRODUCT-CONTRACT.md`). Ruling (b) and the Pali
+question wait on Saran. Version 0.1.0, no release yet.
 
 ## Facts
 
@@ -40,8 +41,15 @@ open until he rules.
    ruled.
 3. **The sweep's expected labels** are assessments, not authority, and need Saran's eye
    (`CODE-STATUS.md`).
+4. **Accept or amend the alpha product contract** at `docs/product/PRODUCT-CONTRACT.md`.
+5. **Choose the replacement for S2PT** — the TVA collection on archive.org is the lead. S2PT is out
+   because it is stale (2026-12-29); the replacement is not pinned yet.
 
 ## Next actions
+
+**Alpha API first (Saran, 2026-12-29).** If Saran accepts the product contract, Claude Code builds the
+narrow self-hosted REST preview and DeepSeek reviews it against the contract. The code repo's build
+order below still applies to the engine.
 
 Copied 2026-11-29 from the code repo's build order, items 2 to 8. The code repo wins.
 
@@ -69,6 +77,9 @@ From `CODE-STATUS.md` "Not done" unless marked.
 5. The code repo's build order, item 2, still quotes an older sweep ("3 wrong", "11 unknowns"); the
    current figures are 2 and 12. The session that owns the code repo should update it (seen
    2026-11-29).
+6. **S2PT is out of the alpha** (Saran, 2026-12-29): it is stale, not a licensing decision. The alpha
+   must not use it in any path, including as an origin signal. Its replacement — TVA material on
+   archive.org is the lead — is not chosen or pinned yet.
 
 ## Decisions
 
@@ -78,9 +89,11 @@ Grammar and design decisions are in [`DECISIONS.md`](../DECISIONS.md), D-001 to 
 | Date | Decision | Why |
 |---|---|---|
 | 2026-11-29 | This file copies only what waits on Saran and what comes next; code state stays in the code repo | A third copy of the code state would drift |
+| 2026-12-29 | DeepSeek is the critic and Claude Code the developer; contract and reviews live under `docs/product/` and `docs/critique/` | Saran's direction. The contract is still draft; `CLAUDE.md` in the code repo remains authoritative for code state |
 
 ## Session log
 
 | Date | Who and where | Outcome |
 |---|---|---|
 | 2026-11-29 | Claude (Duet thread) | Created this file from the code repo's `CLAUDE.md`, `CODE-STATUS.md` and `DECISIONS.md` |
+| 2026-12-29 | DeepSeek (critic, DSH Desktop) | Added the alpha product contract, critique protocol and design-interview record; no code changes |

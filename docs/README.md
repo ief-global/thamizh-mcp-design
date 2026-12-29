@@ -33,6 +33,14 @@ open questions at the end. Add a row to the right table below in the same PR.
 | Sources and licensing | [`../sources/`](../sources/) | Which texts ground which rule, how they are cited, and what may be redistributed |
 | Lexicon integration | [`../sources/INTEGRATING-A-LEXICON.md`](../sources/INTEGRATING-A-LEXICON.md) | How a new lexicon is brought in |
 
+## Alpha product contract and critic loop
+
+| Document | What it is |
+|---|---|
+| [`product/PRODUCT-CONTRACT.md`](product/PRODUCT-CONTRACT.md) | One-page, normative contract for the alpha REST API research preview. Claude Code implements against it |
+| [`critique/README.md`](critique/README.md) | Critic/developer working loop: roles, review protocol and evidence standard |
+| [`critique/2026-12-29-design-interview.md`](critique/2026-12-29-design-interview.md) | The design Q&A that led to the contract, the critic's analysis, and the revised principle hierarchy |
+
 ## Roadmaps and plans
 
 | Document | Where | Last changed | What it is |
