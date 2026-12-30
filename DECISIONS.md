@@ -1273,7 +1273,56 @@ in the implementation PR. This design entry does not silently relabel them.
 two-edition gold lexicon replaces it for `native_equivalent` and borrowed-word evidence; native
 equivalents return to the alpha. Per-sense `tamil_alternatives` from Wiktionary remain out of alpha.
 
-*Status: active — source selected; code pin and implementation pending.* *Links: D-008 (S2PT
-"keep" part superseded), D-017 (registry principle stands; S2PT-gap part superseded), D-031
-(Pavanar grammar role unchanged); [source record](sources/lexicon/pavanar-neelambikai/README.md).*
+*Status: active; extended by D-033 (full Neelambikai work accepted for future primary promotion;
+PDM 1.0 accepted; its OCR is not yet usable as gold; the 1938 abridgement remains permanent
+secondary).* *Links: D-008 (S2PT "keep" part superseded), D-017 (registry principle stands;
+S2PT-gap part superseded), D-031 (Pavanar grammar role unchanged); [source
+record](sources/lexicon/pavanar-neelambikai/README.md).*
+
+## D-033 · 2026-12-29 · The full Neelambikai work is accepted for later primary, not for alpha's OCR pass
+
+**Trigger.** Saran confirmed that Neelambikai is an authority in her own right, accepted **Public
+Domain Mark 1.0** for the full work, and asked whether
+`acc.-no.-9548-vadasol-tamil-agarathi-1952` should replace or be added to the 1938 abridgement. He
+asked specifically whether its `_djvu.txt` solves the OCR noise. He also confirmed the 1938
+abridgement can remain as a permanent secondary witness.
+
+**Findings.**
+
+- The full item is the **parent work**, not a duplicate. Its metadata creator is T. Neelambikai
+  Ammaiyar, its title is வடசொற் றமிழ் அகரவரிசை, and its metadata date/year are **1937** (the archive
+  identifier and file name carry 1952, so the exact printing should be read off a page before pinning).
+  It has **312 image files** and a 61,952,855-byte PDF. The 1938 abridgement’s own preface calls it an
+  abridgement/selection of her larger work.
+- The item is marked **Public Domain Mark 1.0** (`creativecommons.org/publicdomain/mark/1.0/`), not
+  CC0. It is in `koviloorandavarlibrary` / `patron-library-collection`, not TVA, and is a third-party
+  upload.
+- The `_djvu.txt` is the same Internet Archive OCR as the XML layer, not a cleaner transcription. It is
+  250,441 characters with no page breaks; entries/columns are fragmented (headwords separated from
+  glosses), the title page is badly garbled, and the item's script-detection confidence is about
+  **0.59**, against **0.81** for the 1938 abridgement and **0.97** for the Pavanar compilation. The
+  existing Pavanar and commentary build scripts read `_djvu.xml` + `_page_numbers.json` and mark the
+  OCR `proof_read: false`; `_djvu.txt` is reference-only. A text dump does not fix recognition or
+  column-order errors.
+
+**Decision.**
+
+1. The full Neelambikai work is **accepted into the Pavanar–Neelambikai source family** and selected
+   as the eventual **primary Neelambikai authority**. PDM 1.0 is accepted for it.
+2. It is **not part of alpha 0.1**. The alpha’s Neelambikai source remains the 1938 abridgement, and
+   the active source set remains the two artifacts of D-032 (Pavanar compilation + 1938 abridgement).
+3. The full work is **not promoted to primary until a page-verified transcription** (or a demonstrably
+   better re-OCR plus page map) exists. Raw OCR, including the `djvu.txt`, is not a gold extraction.
+   A small page-verified pilot should measure the cost before a full build is committed.
+4. The 1938 abridgement is the **active Neelambikai source for alpha** and remains a **permanent
+   secondary witness** after the full work is promoted. The full work and its own abridgement are not
+   independent authorities and must not be double-counted.
+5. The combined label **Pavanar–Neelambikai** is confirmed. The source grade remains B under the
+   current rubric.
+
+No code files were changed by this entry. The code pin for the active D-032 artifacts is still
+pending; the full-work transcription is a separate later task.
+
+*Status: active — full work accepted for later primary; promotion blocked on a verified transcription;
+no alpha change.* *Links: D-032; [source record](sources/lexicon/pavanar-neelambikai/README.md).*
 

@@ -209,3 +209,7 @@ current when it is a plan. Full rationale in `DECISIONS.md`.
   metadata. The §4/§6 rows above record the 2026-08 as-built state and still show S2PT; D-032 is the
   selected replacement, with the code pin pending. Details: `DECISIONS.md` D-032 and
   `sources/lexicon/pavanar-neelambikai/README.md`.
+- **D-033 — full Neelambikai work staged, not alpha.** The full parent work
+  (`acc.-no.-9548-vadasol-tamil-agarathi-1952`, PDM 1.0) is accepted for later primary promotion but
+  is not in alpha: its OCR/`djvu.txt` is too noisy and its columns are fragmented. The 1938
+  abridgement remains the active Neelambikai source for alpha and a permanent secondary witness.

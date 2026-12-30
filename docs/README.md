@@ -32,7 +32,7 @@ open questions at the end. Add a row to the right table below in the same PR.
 | Glossary | [`../Glossary.md`](../Glossary.md) | Computational-linguistics terms mapped onto Tamil grammar terms |
 | Sources and licensing | [`../sources/`](../sources/) | Which texts ground which rule, how they are cited, and what may be redistributed |
 | Lexicon integration | [`../sources/INTEGRATING-A-LEXICON.md`](../sources/INTEGRATING-A-LEXICON.md) | How a new lexicon is brought in |
-| Equivalent lexicon (D-032) | [`../sources/lexicon/pavanar-neelambikai/README.md`](../sources/lexicon/pavanar-neelambikai/README.md) | The selected S2PT replacement: Pavanar compilation + T. Neelambikai's 1938 abridgement, one gold source with two CC0 artifacts |
+| Equivalent lexicon (D-032, D-033) | [`../sources/lexicon/pavanar-neelambikai/README.md`](../sources/lexicon/pavanar-neelambikai/README.md) | Active S2PT replacement: Pavanar compilation + T. Neelambikai's 1938 abridgement (CC0); her full work accepted for later primary under PDM 1.0, not alpha |
 
 ## Alpha product contract and critic loop
 

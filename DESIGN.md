@@ -2,13 +2,13 @@
 
 > The front door of `ief-global/thamizh-mcp-design`.
 > Revised **2026-08-10** (second review: status reconciliation + generation track added); source
-> update **2026-12-29** (D-032).
+> update **2026-12-29** (D-032, D-033).
 > Supersedes `TAMIL-HIGH-RESOURCE-ROADMAP.md` as the program map.
 >
 > **Companion docs** — `Thamizh-MCP-blueprint.md` (server spec) · `CODE-STATUS.md` (what is actually
 > built, written from the code side) · `Glossary.md` (morphology terms in Tamil-grammar language —
 > read this if any term below is unfamiliar) · `DECISIONS.md`
-> (append-only decision log, D-000…D-032) · the four skills (builder v6, eval, data-curation, release).
+> (append-only decision log, D-000…D-033) · the four skills (builder v6, eval, data-curation, release).
 
 ## How to read this document
 
@@ -177,16 +177,19 @@ Sources sit in one of two tiers, because they are maintained completely differen
   cleared for public serving with attribution; the content stays CC BY-SA and is never relicensed.
 - **Curated verb paradigm table** — anchor tier, consulted only on FST miss (see §3.1).
 
-### 4.1a Selected replacement — pin pending (D-032)
+### 4.1a Selected replacement — active A/B, later C (D-032, D-033)
 
-- **Pavanar–Neelambikai தனித்தமிழ் lexicon.** One logical source combining two archive.org items,
-  both of which declare CC0 1.0:
-  - Pavanar's words, compiled by வள்ளுவர் வள்ளலார் வட்டம் (item `20200702_20200702_0523`);
-  - T. Neelambikai Ammaiyar's 1938 வடசொல் abridged lexicon
-    (item `vvv_20200701_20200701_2034`), **not by Pavanar**.
+- **Pavanar–Neelambikai தனித்தமிழ் lexicon.** One logical source, three artifacts:
+  - **A (active for alpha):** Pavanar's words, compiled by வள்ளுவர் வள்ளலார் வட்டம்
+    (`20200702_20200702_0523`); CC0 1.0.
+  - **B (active for alpha; permanent secondary later):** T. Neelambikai Ammaiyar's 1938 வடசொல்
+    abridged lexicon (`vvv_20200701_20200701_2034`), not by Pavanar; CC0 1.0.
+  - **C (accepted for later primary; not in alpha):** T. Neelambikai Ammaiyar's full வடசொல் work
+    (`acc.-no.-9548-vadasol-tamil-agarathi-1952`), PDM 1.0; its OCR/`djvu.txt` is not acceptable as a
+    transcription. Promote it only after page-verified transcription or re-OCR.
   It is the selected gold/anchor source for native-equivalent candidates and borrowed-word evidence
   (not grammar or meaning; membership does not identify a source language). The code pin, leaf map
-  and page-verified extraction are pending. Details:
+  and page-verified extraction for A/B are pending. Details:
   `sources/lexicon/pavanar-neelambikai/README.md`.
 
 ### 4.2 Adopted but not yet obtained 🔲
@@ -209,8 +212,9 @@ All four are batched into a single **network-open sourcing session** (roadmap it
 
 ### 4.3 Where equivalents coverage actually grows
 
-Not from Aalamaram. From: the D-032 Pavanar–Neelambikai lexicon (anchor; primary), TVA/government
-கலைச்சொல் snapshots (planned anchor), and Tamil Wiktionary synonym-template mining (evolving; the
+Not from Aalamaram. From: the D-032 Pavanar–Neelambikai active lexicon (anchor; primary) with the
+D-033 full work planned, TVA/government கலைச்சொல் snapshots (planned anchor), and Tamil Wiktionary
+synonym-template mining (evolving; the
 adapter already parses the template format).
 
 ---
@@ -421,9 +425,10 @@ TVA snapshot terms. Licensing itself is **settled** (D-012) — do not reintrodu
   `sources/INTEGRATING-A-LEXICON.md`.
 - **D-011 CLOSED 2026-08-02:** the Project Madurai Tholkappiyam/Nannūl editions ARE pinned. No
   longer an open task.
-- **S2PT retired (D-032):** the வடசொல் word-lists are no longer a source; they are stale and are
-  replaced by the Pavanar–Neelambikai lexicon. The replacement's CC0 1.0 is declared on both
-  archive.org items; the code pin and page verification are pending.
+- **S2PT retired (D-032); full Neelambikai work staged (D-033):** the வடசொல் word-lists are no
+  longer a source. A/B (Pavanar compilation + 1938 abridgement) are CC0 and active for alpha; C (full
+  Neelambikai work) is PDM 1.0, accepted for later primary, and is not alpha because its OCR and
+  `_djvu.txt` are not an acceptable transcription. Pins and page verification are pending.
 
 **Honesty debt — say it out loud until fixed.** Sandhi joins are unnamed where no confident rule
 fires (M4). Defensible, but only if we state it rather than let a user assume otherwise.

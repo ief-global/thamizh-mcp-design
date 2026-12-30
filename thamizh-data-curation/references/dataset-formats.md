@@ -47,7 +47,7 @@ Disputed words go to the `disputed` split with ALL competing claims in `alternat
 |---|---|---|
 | ThamizhiMorph FST output | Apache-2.0 | Yes, with attribution (cite Sarveswaran/Dias/Butt 2021) |
 | Our own analyses/decoder output | Apache-2.0 (repo) | Yes |
-| Pavanar–Neelambikai gold lexicon (D-032) | CC0 1.0 per archive.org item metadata — **pin pending** | After the code pin: yes, attribute; S2PT retired |
+| Pavanar–Neelambikai active lexicon (D-032) | A/B CC0 1.0 per item metadata — **pin pending**; D-033 full work is PDM 1.0, later primary, not alpha | After the code pin: yes, attribute A/B; S2PT retired |
 | Tamil Wiktionary | CC BY-SA | Derived facts: yes with attribution AND the dataset (or split) must be BY-SA-compatible; never bulk-copy entry text |
 | Madras Tamil Lexicon (DSAL) | Check terms — unresolved (blueprint §10) | NOT until resolved; exclude or hold |
 | TVA / govt கலைச்சொல் | Check per glossary | Attested single-term facts generally citable; verify before bulk export |

@@ -5,7 +5,7 @@
 | Item | Where | Check | Status/date |
 |---|---|---|---|
 | ThamizhiMorph attribution | NOTICE, README, CITATION.cff | citation string present | |
-| Pavanar–Neelambikai gold lexicon (D-032) | source record; archive.org items | CC0 1.0 per item metadata; pin hashes and page map; remove S2PT | OPEN (code pin pending) |
+| Pavanar–Neelambikai active lexicon (D-032) | source record; archive.org A/B items | CC0 1.0 per item metadata; pin hashes and page map; remove S2PT; D-033 full work not required for alpha | OPEN (code pin pending) |
 | Wiktionary cache | .gitignore; hosted-serving position | cache not in repo; position doc for rung 2 | |
 | Madras Lexicon terms | DSAL terms page | written OK for snapshot+serve, else exclude | OPEN |
 | TVA கலைச்சொல் terms | tva source page | same | OPEN |

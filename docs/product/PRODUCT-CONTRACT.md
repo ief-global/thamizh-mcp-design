@@ -1,11 +1,16 @@
 # Product Contract — Thamizh MCP alpha API (v0.1)
 
-**Status:** draft for Saran's acceptance · 2026-12-29 (revised for D-032)
+**Status:** draft for Saran's acceptance · 2026-12-29 (revised for D-032/D-033)
 **Normative for:** the alpha implementation (Claude Code)
 **Rationale:** [Design interview and critic review](../critique/2026-12-29-design-interview.md)
-**Source decision:** [D-032](../../DECISIONS.md) — S2PT retired; the two-edition gold lexicon selected
+**Source decisions:** [D-032](../../DECISIONS.md) — S2PT retired; active A/B gold lexicon selected;
+[D-033](../../DECISIONS.md) — full Neelambikai work accepted for later primary promotion
 **Scope:** for the alpha, this file overrides older design docs; the code repo's `CLAUDE.md` still
 governs current code state.
+
+**Alpha source status.** The active equivalents artifacts are the Pavanar compilation and the 1938
+Neelambikai abridgement. The full Neelambikai work is accepted for later primary promotion (PDM 1.0)
+but is **not** in alpha: its OCR is not an acceptable transcription. See D-033.
 
 ## Product
 
@@ -29,8 +34,9 @@ A token-gated REST API on a self-hosted VM, over the existing engine.
   Document this.
 - **Access:** invite-only bearer tokens, documented rate limits, timeouts and input limits. No
   accounts, UI or anonymous access.
-- **Out of scope:** MCP transport, context/sentence resolution, generation, other new sources or
-  rules, production SLA. MCP and context are the next milestone.
+- **Out of scope:** MCP transport, context/sentence resolution, generation, the full Neelambikai work
+  until its transcription is verified (D-033), other new sources or rules, production SLA. MCP and
+  context are the next milestone.
 
 ## Trust rules (must)
 
@@ -53,8 +59,8 @@ A token-gated REST API on a self-hosted VM, over the existing engine.
 ## Definition of done
 
 - Validation, auth, rate limits, timeouts, error envelope, health check and no-logging are tested.
-- Both D-032 editions are pinned with hashes and a manual leaf map; the derived lexicon is checked
-  against the page images; no raw OCR is promoted as gold.
+- Both active D-032 editions are pinned with hashes and a manual leaf map; the derived lexicon is
+  checked against the page images; no raw OCR is promoted as gold.
 - S2PT is gone from every service path; native equivalents come only from the pinned gold lexicon with
   artefact + leaf/page and correct attribution.
 - API docs, attribution, data policy and a self-hosted deployment runbook are included; no secrets in
@@ -69,6 +75,3 @@ Language coverage, extra sources and benchmark scores are not alpha success crit
 ## Open questions
 
 1. Saran to accept this contract.
-2. Confirm the D-032 source label and title-page facts: item B is by T. Neelambikai Ammaiyar, not
-   Pavanar; item A compiles Pavanar's words. See the
-   [source record](../../sources/lexicon/pavanar-neelambikai/README.md).

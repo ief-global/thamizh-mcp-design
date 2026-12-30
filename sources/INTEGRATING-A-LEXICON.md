@@ -77,7 +77,7 @@ the integration we had assumed (D-016). So every source also declares a **redist
 
 | Mode | Licence example | What we may do |
 |---|---|---|
-| **Redistribute** | Project Madurai classical etexts; the D-032 Pavanar–Neelambikai lexicon (CC0 1.0, pin pending) | ship the data itself as a version-locked artifact in the code repo |
+| **Redistribute** | Project Madurai classical etexts; the D-032 Pavanar–Neelambikai active set (CC0 1.0, pin pending); the D-033 full Neelambikai work (PDM 1.0, later primary) | ship the data itself as a version-locked artifact in the code repo |
 | **Serve with attribution** | Tamil Wiktionary (CC BY-SA) | cache and serve the text, attribution travelling with it, never relicensed |
 | **Consult and cite** | Madras Tamil Lexicon (CC BY-NC-ND) | consult it to establish a fact; record the **fact and the citation**, never the entry text |
 

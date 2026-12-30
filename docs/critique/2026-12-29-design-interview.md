@@ -7,11 +7,13 @@
 **Method:** written Q&A, followed by the critic's analysis. Answers are lightly copy-edited for
 readability; meaning is unchanged. Subsequent decisions and corrections are in the last section.
 
-> **Later same day:** the S2PT replacement question was resolved by D-032. The source selected is the
-> two-edition Pavanar–Neelambikai lexicon described in
+> **Later same day:** the S2PT replacement question was resolved by D-032, and D-033 added the full
+> Neelambikai work (accepted for later primary under PDM 1.0, but not in alpha because its OCR and
+> `djvu.txt` are not an acceptable transcription). The active source is the Pavanar–Neelambikai lexicon
+> described in
 > [`sources/lexicon/pavanar-neelambikai/README.md`](../../sources/lexicon/pavanar-neelambikai/README.md).
-> The source check corrected the author attribution: item B is by T. Neelambikai Ammaiyar, not by
-> Pavanar, and item A is a compilation of Pavanar's words. See D-032.
+> The source check corrected the author attribution: items B and C are by T. Neelambikai Ammaiyar, not
+> by Pavanar, and item A is a compilation of Pavanar's words. See D-032 and D-033.
 
 > Read the product contract first if you are building. Read this if you are reviewing, challenging,
 > or extending the design. The contract is the target; this file is the reasoning and memory behind it.
@@ -350,6 +352,12 @@ The critic's claims are hypotheses too. These results would weaken or overturn t
   source with two artifacts. The code pin and page verification are pending. The title pages contradict
   the brief's "Pavanar author" description for item B; the actual attribution is recorded in D-032 and
   the source record.
+- **Full Neelambikai work (later 2026-12-29, D-033):** the full parent work
+  `acc.-no.-9548-vadasol-tamil-agarathi-1952` is accepted into the source family for **later primary
+  promotion** under Public Domain Mark 1.0. It is **not** in alpha: its OCR is much noisier and its
+  `djvu.txt` is the same OCR with broken column order, not a clean transcription. The 1938 abridgement
+  remains the active Neelambikai source for alpha and a permanent secondary witness. The label
+  Pavanar–Neelambikai and the Neelambikai attribution are confirmed.
 
 ## Documentation drift observed
 
@@ -362,9 +370,12 @@ as a permanent claim; fix it in the owning repo.
 ## Open questions
 
 1. Does Saran accept the alpha product contract as written?
-2. **Resolved later 2026-12-29 by D-032:** the replacement is the two-edition Pavanar–Neelambikai
-   lexicon. Remaining: code pin and page verification; confirm the actual attributions and whether the
-   Pavanar compilation's secondary status is acceptable as gold. See
+2. **Resolved later 2026-12-29 by D-032/D-033:** the replacement is the Pavanar–Neelambikai lexicon:
+   the Pavanar compilation and the 1938 abridgement are active (CC0 1.0); the full Neelambikai work is
+   accepted for later primary under PDM 1.0 but is not in alpha because its OCR is not acceptable.
+   The label, the Neelambikai attribution, and the 1938 abridgement's permanent-secondary role are
+   confirmed. Remaining: code pin and page verification for the active artifacts; a verified
+   transcription before promoting the full work. See
    [`sources/lexicon/pavanar-neelambikai/README.md`](../../sources/lexicon/pavanar-neelambikai/README.md).
 3. Should live enrichment be on by default at launch, or strictly opt-in as the contract says?
 4. What review cadence does the critic follow: every alpha change, or milestone gates?
