@@ -32,7 +32,7 @@ open questions at the end. Add a row to the right table below in the same PR.
 | Glossary | [`../Glossary.md`](../Glossary.md) | Computational-linguistics terms mapped onto Tamil grammar terms |
 | Sources and licensing | [`../sources/`](../sources/) | Which texts ground which rule, how they are cited, and what may be redistributed |
 | Lexicon integration | [`../sources/INTEGRATING-A-LEXICON.md`](../sources/INTEGRATING-A-LEXICON.md) | How a new lexicon is brought in |
-| Equivalent lexicon (D-032, D-033) | [`../sources/lexicon/pavanar-neelambikai/README.md`](../sources/lexicon/pavanar-neelambikai/README.md) | Active S2PT replacement: Pavanar compilation + T. Neelambikai's 1938 abridgement (CC0); her full work accepted for later primary under PDM 1.0, not alpha |
+| Equivalent lexicon (D-032, D-033) | [`../sources/lexicon/pavanar-neelambikai/README.md`](../sources/lexicon/pavanar-neelambikai/README.md) | Source of native equivalents: Pavanar compilation + T. Neelambikai's 1938 abridgement (CC0); her full work accepted for later primary under PDM 1.0, not alpha |
 
 ## Alpha product contract and critic loop
 
@@ -40,6 +40,7 @@ open questions at the end. Add a row to the right table below in the same PR.
 |---|---|
 | [`product/PRODUCT-CONTRACT.md`](product/PRODUCT-CONTRACT.md) | One-page, normative contract for the alpha REST API research preview. Claude Code implements against it |
 | [`critique/README.md`](critique/README.md) | Critic/developer working loop: roles, review protocol and evidence standard |
+| [`critique/requests/`](critique/requests/) | One short review request per PR that needs the critic's sign-off, written by the developer |
 | [`critique/2026-12-29-design-interview.md`](critique/2026-12-29-design-interview.md) | The design Q&A that led to the contract, the critic's analysis, and the revised principle hierarchy |
 
 ## Roadmaps and plans

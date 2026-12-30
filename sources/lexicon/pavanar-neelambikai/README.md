@@ -1,7 +1,7 @@
 # Pavanar–Neelambikai தனித்தமிழ் lexicon (D-032, extended by D-033)
 
-**Status:** A and B are the active S2PT replacement for alpha; C (the full Neelambikai work) is
-accepted for later primary promotion. The code pin is still pending.
+**Status:** A and B are the active source for alpha, pinned in code PR #40 (D-034); C (the full
+Neelambikai work) is accepted for later primary promotion.
 **Working source id:** `pavanar_neelambikai` — one logical source, three artifacts (two active in
 alpha, one accepted for a later primary promotion).
 **Role:** anchor-tier gold source for native-equivalent candidates and for evidence that a listed
@@ -74,7 +74,7 @@ uploads. The licence declarations are what the archive.org item metadata says.
 ## What "gold" means here
 
 - **Anchor tier, source of record** for the two claim types above. A and B are active now; C is the
-  accepted future primary. It outranks S2PT and other modern equivalent lists for this job.
+  accepted future primary. It outranks other modern equivalent lists for this job.
 - **Evidential grade B**, not A. The project's A grade is reserved for the classical text itself or a
   rule table carrying its நூற்பா. These are named-author/compiled twentieth-century lexical works.
   This matches the grade already given to Pavanar's grammar books. "Gold" names the role, not a
@@ -86,14 +86,14 @@ uploads. The licence declarations are what the archive.org item metadata says.
   not by themselves a source-language label. The classifier must not set `borrowed_from` or a
   source-language confidence from membership alone.
 
-## How it replaces S2PT
+## What D-032 required of the implementation
 
-D-032 retires S2PT for staleness and makes the combined source its replacement. The implementation
-must:
+All five points are built in code PR #40 and wait for the critic's review. The implementation must:
 
-1. remove S2PT from the active source set and every path, including its current origin signal;
-2. remove the S2PT fallback from the origin classifier and native-equivalent merge;
-3. add one source-registry entry (anchor, grade B, A/B licence terms, supersedes S2PT) and one adapter
+1. remove the earlier community lists from the active source set and every path, including the origin
+   signal;
+2. remove them as a fallback in the origin classifier and native-equivalent merge;
+3. add one source-registry entry (anchor, grade B, A/B licence terms) and one adapter
    over the **two active** artifacts;
 4. return every candidate with its artifact and leaf/page citation; preserve both active artifacts
    when they disagree; and
@@ -103,7 +103,17 @@ must:
 C is not part of this alpha swap. Promoting it later requires a separate verified extraction and page
 map; until then, B is the active Neelambikai witness.
 
-## Pinning requirements (pending)
+## What was built (2026-12-30, developer's note)
+
+- **Both PDFs are typeset files, not scans.** Their text is drawn with embedded fonts whose character
+  codes are wrong, so the builder decodes the glyphs each page draws and does not use OCR at all.
+- **Checks.** Every glyph in the decoding tables was read by eye. The decoded text was compared with
+  the archive's OCR; all 158 lines that differed were read on the page image and matched it. Lines
+  where the two agree were not each re-read on the image.
+- **Size.** A has 514 entries and B has 2,729. One B entry is withheld (ஆலோசனை, a misprint).
+- Leaf map, hashes and known misprints: the code repo's `data/PINS.md`.
+
+## Pinning requirements (A and B done; C later)
 
 - For A and B: record each archive id, ARK, file name and SHA-256 hash in the code repo's
   `data/PINS.md`; build with a `--verify` mode as for Tholkappiyam/Nannūl. Both have automated
@@ -112,7 +122,7 @@ map; until then, B is the active Neelambikai witness.
   `_djvu.txt` or raw OCR as gold. Verify the printing/edition (1937 vs 1952) from the title page.
 - The first item is a compilation without per-entry source references. A Pavanar attribution should
   not be strengthened to a claim about his original wording unless the original work is checked.
-- After the S2PT swap, rerun tests and the quality sweep; report coverage and accuracy deltas.
+- After the swap, rerun tests and the quality sweep; report coverage and accuracy deltas.
 
 ## Open questions
 

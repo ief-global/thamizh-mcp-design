@@ -84,7 +84,7 @@ the store enriches itself. Morphology (FST) is stateless and skips the cache. Se
   attestation: "attested|proposed", confidence: number, citation: string }],
   note?: string (e.g. "no attested equivalent found"), sources: [...] }`
 - **Sources:** Pavanar–Neelambikai gold lexicon (D-032; the source of record) → கலைச்சொல்/TVA/govt
-  terminology (anchor), Tamil Wiktionary and other தனித்தமிழ் lists (evolving). S2PT is retired. See
+  terminology (anchor), Tamil Wiktionary and other தனித்தமிழ் lists (evolving). See
   `references/sources.md` §6.
 - **Hard rule:** every candidate must carry an attestation `source`; the merge layer drops any candidate
   without one, so a self-invented coinage can never surface. If nothing is attested, return

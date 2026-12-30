@@ -1,6 +1,6 @@
 # Critique and review record
 
-**Status:** working method set up 2026-12-29 (Saran's direction). Not yet a D-numbered decision.
+**Status:** working method set up 2026-12-29 (Saran's direction); review requests added 2026-12-30 (D-034).
 **Normative sibling:** [Product contract — alpha API v0.1](../product/PRODUCT-CONTRACT.md)
 **Purpose:** keep design, implementation and testing from being one self-confirming loop. The critic
 checks the work against the contract and against evidence; the developer implements; Saran decides.
@@ -11,7 +11,7 @@ checks the work against the contract and against evidence; the developer impleme
 |---|---|---|
 | Saran (project owner) | Accepts contracts, rulings and merges; sets priorities | — |
 | DeepSeek (critic) | Product contract, evaluation design, design record, review findings | Write production code, silently rewrite decisions, or turn a review into a new manifesto |
-| Claude Code (developer) | Code, tests, deployment, implementation notes | Redefine the contract or the product without raising it |
+| Claude Code (developer) | Code, tests, deployment, implementation notes, a review request per PR, and keeping the other design docs in step with what was built (D-034) | Redefine the contract or the product without raising it |
 
 The exchange happens through the repo: the developer commits code on `develop`; the critic commits
 reviews and rationale to this design repo. The critic may read and run the code repo but does not edit
@@ -20,6 +20,9 @@ it. If the contract and the code disagree, the contract wins for the target and 
 
 ## Review protocol
 
+0. **The developer writes a review request** for every PR that needs sign-off (Saran, 2026-12-30): a short
+   prompt, specific to that PR, saved as `requests/YYYY-MM-DD-<repo>-pr-<number>-<subject>.md` and given
+   to Saran to pass on. See "Review requests" below.
 1. The developer reports the reviewed SHA, the contract version, what changed, commands/tests run,
    known gaps, and any contract ambiguity.
 2. The critic reads the diff, the relevant tests and docs, and runs available checks where possible.
@@ -34,6 +37,21 @@ it. If the contract and the code disagree, the contract wins for the target and 
    `DECISIONS.md`, not into a review.
 6. The developer fixes, states what changed, and the critic rechecks. The critic does not rewrite the
    implementation.
+
+## Review requests
+
+Keep it to about one page. Ask for what this PR needs, not for a general review. It has these parts:
+
+1. **What to review:** repo, PR, commit SHAs, contract version.
+2. **How I read the contract:** the choices made where the text left room.
+3. **What I did:** a few lines, with measured results.
+4. **Challenges and open questions:** each one names the contract line and gives a reason.
+5. **Where to look:** files in order of risk, and what would count as a defect there.
+6. **How to check:** commands, and what the developer did *not* check.
+7. **What to return:** verdict, findings by level, and where the review is filed.
+
+If the PR changes after the request, add a dated line with the new SHA. A request is not evidence: the
+critic checks the work, not this summary.
 
 ## Questions every review must ask
 
@@ -50,6 +68,7 @@ it. If the contract and the code disagree, the contract wins for the target and 
 ## File naming
 
 - Interviews and analyses: `YYYY-MM-DD-<subject>.md` (this folder).
+- Review requests: `requests/YYYY-MM-DD-<repo>-pr-<number>-<subject>.md`.
 - Implementation reviews: `reviews/YYYY-MM-DD-<reviewed-sha>-<subject>.md`.
 - Corrections are recorded in place with a dated note; never silently rewrite an older record. If a
   review is superseded, link the new one from the old one.

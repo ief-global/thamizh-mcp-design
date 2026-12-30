@@ -1273,7 +1273,7 @@ in the implementation PR. This design entry does not silently relabel them.
 two-edition gold lexicon replaces it for `native_equivalent` and borrowed-word evidence; native
 equivalents return to the alpha. Per-sense `tamil_alternatives` from Wiktionary remain out of alpha.
 
-*Status: active; extended by D-033 (full Neelambikai work accepted for future primary promotion;
+*Status: active; built in code PR #40, see D-034; extended by D-033 (full Neelambikai work accepted for future primary promotion;
 PDM 1.0 accepted; its OCR is not yet usable as gold; the 1938 abridgement remains permanent
 secondary).* *Links: D-008 (S2PT "keep" part superseded), D-017 (registry principle stands;
 S2PT-gap part superseded), D-031 (Pavanar grammar role unchanged); [source
@@ -1326,3 +1326,39 @@ pending; the full-work transcription is a separate later task.
 *Status: active — full work accepted for later primary; promotion blocked on a verified transcription;
 no alpha change.* *Links: D-032; [source record](sources/lexicon/pavanar-neelambikai/README.md).*
 
+---
+
+## D-034 · 2026-12-30 · Alpha contract accepted; D-032 A/B pinned; a review request for every PR
+
+**Trigger.** Claude Code built the alpha in code PR #40. Saran answered its open questions the same day.
+
+**Rulings (Saran).**
+
+1. **The alpha product contract v0.1 is accepted.**
+2. **The developer may update this repo.** Anything here that has to match the contract or the tool may be
+   aligned by the developer. The limit is the contract itself: the developer honours it, may question it
+   and ask for a reason, and never silently updates, denies or deletes any part of it.
+3. **A review request for every PR that needs sign-off.** The developer writes a short prompt for the
+   critic, specific to that PR (`docs/critique/README.md`, "Review requests").
+
+**D-032 as built.** Artifacts A (514 entries) and B (2,729) are pinned by sha256 with a hand-read leaf
+map, a builder with `--verify`, one registry entry and one adapter. The retired lists are gone from every
+code path. Choices the entry left open:
+
+- **No OCR.** Both PDFs are typeset files, so the text is decoded from the glyphs each page draws.
+  All 158 lines where that differed from the archive's OCR were read on the page image. Lines where the two
+  agree were not each re-read. Whether that meets "read against the page" is for the critic to judge.
+- **A listing gives `unknown`, not native, confidence 0.5,** and no source language. If the entry covers one
+  sense only (`ஆடி (மாதம்)`), nativeness stays undecided.
+- **An etymology outranks a listing.** If they disagree, the answer shows both.
+- **The English-loanword artifact** used the retired lists to exclude Sanskrit words. It now uses B plus a
+  hand list of 8 words. Its 765 entries did not change.
+
+**Measured effect.** Origin on the 108-word sweep: 84 → 75 correct, 20 → 29 unknown, 2 → 2 wrong. Offline:
+69 → 58, 29 → 44, 8 → 4. Details: `CODE-STATUS.md`.
+
+**What was not rewritten.** Older entries in this log, dated records and the critic's documents still
+name S2PT, because they record what was true then.
+
+*Status: active; PR #40 is not merged and waits for the critic's sign-off.* *Links: D-032, D-033,
+[contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md).*

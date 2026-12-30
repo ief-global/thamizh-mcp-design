@@ -4,7 +4,7 @@
 > Plan: [`WEBSITE-PLAN.md`](../WEBSITE-PLAN.md). Build and deploy rules: the `thamizh-ai` repo's
 > `CLAUDE.md`.
 
-**Last updated:** 2026-11-29 (new file)
+**Last updated:** 2026-12-30 (new equivalents source; PR open)
 
 ## Status
 
@@ -55,3 +55,4 @@ Read on 2026-11-29 from the `thamizh-ai` repo unless the row says otherwise.
 |---|---|---|
 | 2026-11-25 | Not recorded | Site text updated for D-031; promoted to `main` (PR #18) |
 | 2026-11-29 | Claude (Duet thread) | Created this file from the repo's `CLAUDE.md`, `status.json` and `WEBSITE-PLAN.md` |
+| 2026-12-30 | Claude Code (cloud session, server stream) | Opened a PR that replaces the retired word lists with the D-032 lexicon on `/sources`, `/engine`, `/status` and `/sources/tva`, re-syncs the registry and updates `status.json`. Merge it after code PR #40 |

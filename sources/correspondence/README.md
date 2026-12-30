@@ -28,4 +28,4 @@ three pages. Each has a page written for it: `/sources/tva`, `/sources/thamizhim
   course books. Both are true and both were found by doing the work, which is the only kind of
   offer worth making.
 - **Never claim a licence we have not been granted in writing.** This folder exists partly because
-  we shipped an unsubstantiated "MIT" claim for the S2PT word lists until 2026-08-08 (D-017).
+  we shipped an unsubstantiated "MIT" claim for a word list (retired since) until 2026-08-08 (D-017).

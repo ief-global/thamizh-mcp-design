@@ -47,7 +47,7 @@ sources/
 ├── classical/              PINNED (D-011 closed): Tholkappiyam + Nannūl, Project Madurai
 │                            → artifacts live in thamizh-mcp/data/classical/
 └── lexicon/                selected/rejected lexicon records
-    └── pavanar-neelambikai/  D-032/D-033 gold replacement for S2PT (A/B CC0 active; C PDM later; pin pending)
+    └── pavanar-neelambikai/  D-032/D-033 native-equivalents lexicon (A/B CC0, pinned; C PDM later)
 ```
 
 ⚠️ The எழுத்து course is **C021**, not A011. This file previously said `A011-eluthu` / `A0111`–`A0114`;

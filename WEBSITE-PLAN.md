@@ -258,9 +258,9 @@ Three groups, each row linking to its own page where it has one: **pinned** (Pro
 texts, ThamizhiMorph, Tamil Wiktionary, our verb paradigms) · **asked for** (TVA கலைச்சொல், Aalamaram,
 ILAKKANAM) · **closed with a reason** (Madras Lexicon).
 
-Stated plainly on this page, per Saran's call: the S2PT word lists we ship have **no stated upstream
-licence** (D-017). It is the one genuine gap, we know it, and the TVA ask is what retires it. Saying it
-in public is what makes the rest of the page believable.
+Stated plainly on this page: the word lists we first used had **no stated licence** (D-017), and they
+were replaced by a pinned, cited lexicon (D-032). The page also says how far the new licence statement
+goes: CC0 in the archive.org metadata, set by an uploader and not by the publisher.
 
 **`/engine`. The scorecard, and the page Saran cares most about.** What exists, what each piece is
 for, and how the pieces chain. Written so a scholar can judge the work without reading Python, and so a
@@ -445,7 +445,8 @@ COLING 2025 tokenizer paper (§4.2) is the scholarly companion to our own measur
 4. **A page per institution** rather than one combined sources page (§4), with
    `/sources/thamizhimorph` treated as the most important of them.
 5. **Hero imagery is in** (§4b), which amends `BRAND.md`. Public-domain and CC0 sources only, cited.
-6. **The S2PT licence gap stays public** on `/sources`.
+6. ~~The word-list licence gap stays public on `/sources`.~~ **Closed 2026-12-30:** the lists are
+   retired (D-032), so the page now tells how the gap was closed.
 
 **Settled 2026-08-19:**
 

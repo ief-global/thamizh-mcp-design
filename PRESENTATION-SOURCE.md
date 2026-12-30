@@ -127,7 +127,8 @@ ground, not what it can guess. Invite them to help close exactly this gap.
 - **ThamizhiMorph FST** (Sarveswaran, Dias & Butt 2021; Univ. of Moratuwa) — rule-based morphological
   analyser, version-pinned. We **wrap** it; we did not rebuild it.
 - **Tholkappiyam / Nannūl rules** — hand-encoded once, in code, tested. Never re-derived by an AI.
-- **Indic-To-Pure-Tamil** — 2,063 attested borrowed→pure-Tamil mappings.
+- **Pavanar–Neelambikai lexicon** — 3,242 usable entries from two published தனித்தமிழ் word lists, each answer cited
+  to its work and page.
 - **Tamil Wiktionary** — consulted live for meanings, cached with provenance.
 - **Our curated verb paradigms** — hand-verified table filling gaps in the FST's lexicon.
 

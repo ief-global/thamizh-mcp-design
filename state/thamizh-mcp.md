@@ -6,27 +6,27 @@
 > comes next, so a session sees the whole stream in one place. Where a line here is copied, the code
 > repo wins.
 
-**Last updated:** 2026-12-29 (alpha contract, critic loop and D-032/D-033 source replacement)
+**Last updated:** 2026-12-30 (contract accepted; alpha API and lexicon in code PR #40; D-034)
 
 ## Status
 
-🔄 Building. Nine MCP tools and 442 tests (copied 2026-11-29 from the code repo's "Current state
-(2026-11-25)"). The latest decision is D-033 (2026-12-29): the full Neelambikai work is accepted for
-later primary promotion under PDM 1.0 but is not in alpha; the D-032 A/B set remains the active
-replacement, with the code pin pending. An alpha API product contract was drafted 2026-12-29 and
-awaits Saran's acceptance (`docs/product/PRODUCT-CONTRACT.md`). Ruling (b) and the Pali question wait
+🔄 Alpha 0.1 is built and waits for the critic's sign-off: code PR #40 adds the token-gated REST API and
+replaces the native-equivalents source with the pinned D-032 A/B lexicon. 500 tests pass. Saran accepted
+the product contract on 2026-12-30 (`docs/product/PRODUCT-CONTRACT.md`). The latest decision is D-034.
+Ruling (b) and the Pali question wait
 on Saran. Version 0.1.0, no release yet.
 
 ## Facts
 
-Read on 2026-11-29 unless the row says otherwise.
+Read on 2026-11-29 unless the row says otherwise. Rows dated 2026-12-30 describe code PR #40, which is
+not merged yet.
 
 | Fact | Value |
 |---|---|
-| Tools and tests | 9 MCP tools, plus web/REST and a CLI over one engine. 442 tests pass; the FST tests skip without a live foma install (code repo `CLAUDE.md`, 2026-11-25) |
-| Everyday sweep (108 words) | Origin 92 correct, 12 honest `unknown`, 2 wrong (காலம், பட்டன்). Formation 26 of 29 in scope decoded, all rebuild (`CODE-STATUS.md`, 2026-11-25) |
+| Tools and tests | 9 MCP tools, plus web/REST, the alpha API and a CLI over one engine. 500 tests pass; the FST tests skip without a live foma install (2026-12-30) |
+| Everyday sweep (108 words) | Origin 75 correct, 29 honest `unknown`, 2 wrong (காலம், பட்டன்), 2 disputed. Offline: 58, 44, 4 and 2. Formation 26 of 29 in scope decoded, all rebuild (`CODE-STATUS.md`, 2026-12-30) |
 | Pinned classical texts | Tholkappiyam 1,602 நூற்பா, Nannūl 462, from Project Madurai (`thamizh-ai` `status.json`, verified 2026-11-25) |
-| Latest decision | D-033, 2026-12-29: full Neelambikai work accepted for later primary (PDM 1.0); not alpha; D-032 active source pin still pending |
+| Latest decision | D-034, 2026-12-30: contract accepted, D-032 A/B pinned, one critic review request per PR |
 | Branches | In both `thamizh-mcp` and this repo, `develop` and `main` hold the same content. Last promotions: code repo PR #38 (2026-11-25), design repo PR #24 (2026-11-29) |
 | CI and protection | CI runs the suite on every PR; `ci-ok` is the required check on `main`; `main` is PR-only, no force push, no delete (code repo `CLAUDE.md`) |
 | Release | Version 0.1.0. No published release |
@@ -43,13 +43,14 @@ guess these; they stay marked open until he rules.
    ruled.
 3. **The sweep's expected labels** are assessments, not authority, and need Saran's eye
    (`CODE-STATUS.md`).
-4. **Accept or amend the alpha product contract** at `docs/product/PRODUCT-CONTRACT.md`.
+4. **Merge order after the critic signs off:** code PR #40 first, then the site PR, because the site
+   describes the new source.
 
 ## Next actions
 
-**Alpha API first (Saran, 2026-12-29).** If Saran accepts the product contract, Claude Code builds the
-narrow self-hosted REST preview and DeepSeek reviews it against the contract. Pin the active D-032
-A/B set in the code first; do not make C a dependency of alpha. The full Neelambikai work is a later
+**Alpha API first (Saran, 2026-12-29).** The build is in code PR #40. Next: DeepSeek reviews it against
+the contract ([request](../docs/critique/requests/2026-12-30-code-pr-40-alpha-api.md)), Claude Code fixes the
+findings, Saran merges, and the API goes onto the VM with the code repo's `docs/runbook-alpha.md`. The full Neelambikai work is a later
 build task once its transcription is page-verified (D-033). See `DECISIONS.md` D-032, D-033 and
 `sources/lexicon/pavanar-neelambikai/README.md`. The code repo's build order below still applies to
 the engine.
@@ -75,28 +76,27 @@ From `CODE-STATUS.md` "Not done" unless marked.
 2. One catalogued stem change is not applied yet (முதல் நீளல்; D-030).
 3. en.wiktionary's newer `{{ety}}` and `{{af}}` etymology templates are not parsed, which is why
    காலம் comes back wrong.
-4. S2PT remains the source of native equivalents in the live code until the D-032 replacement is
-   pinned; its licence is unstated (code repo `CLAUDE.md`).
+4. **Eval keys to re-verify.** TE-0013 (ஜன்னல் → சாளரம்) and TE-0016 (அகராதி → அகரமுதலி) were verified
+   against the retired lists. The pinned lexicon gives பலகணி and அகரவரிசை. சாளரம் is also the example
+   in the deck, the blueprint and the builder skill. The keys are unchanged until the critic rules.
 5. The code repo's build order, item 2, still quotes an older sweep ("3 wrong", "11 unknowns"); the
    current figures are 2 and 12. The session that owns the code repo should update it (seen
    2026-11-29).
-6. **S2PT is retired by D-032** (2026-12-29): it is stale, not a licensing decision. The active
-   replacement is the two-artifact Pavanar–Neelambikai set (A Pavanar compilation + B 1938
-   abridgement, both CC0). The code pin, manual leaf map and page-verified extraction are pending;
-   OCR is not authority.
+6. **The packaged `.skill` files are older than their folders** and still name earlier sources. Rebuild
+   them before anyone installs one.
 7. **Full Neelambikai work (D-033) is not in alpha.** It is accepted for later primary promotion
    under PDM 1.0, but its OCR/`djvu.txt` is much noisier than B's and its columns are fragmented. A
    page-verified transcription/re-OCR must exist before promotion.
 
 ## Decisions
 
-Grammar and design decisions are in [`DECISIONS.md`](../DECISIONS.md), D-001 to D-033 as of
-2026-12-29. Rows here are only for how this stream is run.
+Grammar and design decisions are in [`DECISIONS.md`](../DECISIONS.md), D-001 to D-034 as of
+2026-12-30. Rows here are only for how this stream is run.
 
 | Date | Decision | Why |
 |---|---|---|
 | 2026-11-29 | This file copies only what waits on Saran and what comes next; code state stays in the code repo | A third copy of the code state would drift |
-| 2026-12-29 | DeepSeek is the critic and Claude Code the developer; contract and reviews live under `docs/product/` and `docs/critique/` | Saran's direction. The contract is still draft; `CLAUDE.md` in the code repo remains authoritative for code state |
+| 2026-12-29 | DeepSeek is the critic and Claude Code the developer; contract and reviews live under `docs/product/` and `docs/critique/` | Saran's direction. The contract was accepted 2026-12-30; `CLAUDE.md` in the code repo remains authoritative for code state |
 
 ## Session log
 
@@ -106,3 +106,4 @@ Grammar and design decisions are in [`DECISIONS.md`](../DECISIONS.md), D-001 to 
 | 2026-12-29 | DeepSeek (critic, DSH Desktop) | Added the alpha product contract, critique protocol and design-interview record; no code changes |
 | 2026-12-29 | DeepSeek (critic, DSH Desktop) | Recorded D-032 and the Pavanar–Neelambikai source record; corrected the author attribution and selected the S2PT replacement; code pin pending |
 | 2026-12-29 | DeepSeek (critic, DSH Desktop) | Recorded D-033: PDM 1.0 accepted, full Neelambikai work staged for future primary; its OCR/djvu.txt is not gold; 1938 abridgement remains active and permanent secondary |
+| 2026-12-30 | Claude Code (cloud session) | Built the alpha API and the lexicon swap (code PR #40, CI green); aligned this repo and the site; recorded D-034; wrote the critic's review request |
