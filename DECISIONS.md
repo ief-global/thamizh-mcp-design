@@ -134,7 +134,7 @@ treebank, not an equivalents dataset; the acl-org/acl-anthology URL/license belo
 site, not to Aalamaram's data. **Blocking pre-step:** locate Aalamaram's actual distribution + verify its
 license (not on HF; no public repo found from the sandbox) — network-open job, batched with Madras/TVA.
 
-*Status: active (adoption conditional on license).* *Links: DESIGN.md §4; sources.md (entry added).*
+*Status: active as to Aalamaram; the "keep I2PT" part is superseded by D-032 (S2PT retired).* *Links: DESIGN.md §4; sources.md (entry added).*
 
 ## D-009 · 2026-07-18 · Hugging Face org `ief-global`: datasets + Spaces demo
 
@@ -613,9 +613,10 @@ in the web app, so a reader can tell Nannūl from a scraped community list at a 
 comma-separated list of names never allowed.
 
 *Status: active; registry shipped 2026-08-11 (`data/sources.json`, `core/sources.py`,
-`tests/test_sources_registry.py`). The S2PT licence gap itself remains OPEN and is the one genuine licence
-gap we ship.* *Links: `thamizh-mcp/data/sources.json`; `thamizh-mcp/LICENSING.md` (reasoning; the registry
-holds the machine-checkable facts); D-016 (redistribution modes — the axis split this generalises), D-012
+`tests/test_sources_registry.py`). The S2PT-specific licence-gap part is superseded by D-032 (S2PT
+retired; replacement source selected, code pin pending); the registry principle stands.* *Links:
+`thamizh-mcp/data/sources.json`; `thamizh-mcp/LICENSING.md` (reasoning; the registry holds the
+machine-checkable facts); D-016 (redistribution modes — the axis split this generalises), D-012
 (licensing settled), D-015 (origin per sense), D-008 (Aalamaram, still unlocated).*
 
 ---
@@ -1209,4 +1210,70 @@ our rules cite. களஞ்சியம் 19 studies வேர்ச்சொ�
 *Status: active.* *Links: D-026, D-028, D-030; code repo `data/grammar/punarchi.json` (santhi_na,
 santhi_otru, irattitha_otru, in_muthal_kurai), `data/grammar/idainilai.json`, `data/grammar/vikuthi.json`,
 `data/classical/pavanar_iyatramil_ilakkanam.json`, `scripts/build_pavanar.py`.*
+
+## D-032 · 2026-12-29 · S2PT is retired and replaced by the two-edition Pavanar–Neelambikai தனித்தமிழ் lexicon
+
+**Trigger.** Saran ruled on 2026-12-29 that S2PT is to be avoided because it is **stale**, not because
+of licensing, and asked for a replacement to be pinned like the classical texts. He supplied two
+archive.org items and directed that they be combined into **one gold source**:
+
+- **A — `20200702_20200702_0523`**, தேவநேய பாவாணரின் தூய தமிழ் சொற்கள். Title page: *தொகுப்பு
+  வள்ளுவர் வள்ளலார் வட்டம்*. This is a **compilation of Pavanar's words** by that organisation, not a
+  book authored by Pavanar himself. The item gives no publication date.
+- **B — `vvv_20200701_20200701_2034`**, வடசொல் தமிழ் அகர வரிசைச் சுருக்கம். Title page:
+  *திருவாட்டி தி. நீலாம்பிகையம்மையார்*, published by *தமிழ்ப் பாதுகாப்புக் கழகம்*, 1938;
+  electronic compilation by R. Duraipandi and R. Suguna Devi. It is an abridgement of her larger
+  work. **This item is not by Pavanar.**
+
+**Attribution correction (critic).** The brief described the author as Pavanar. The scans' title pages
+do not support that for either item as an authored work: A is a compilation of Pavanar's words, and B
+is by T. Neelambikai Ammaiyar. The combined source is therefore labelled after both names, with the
+compiler's role recorded. A bare “Pavanar lexicon” label would misstate the provenance of B.
+
+**Licence and collections.** Both items carry `licenseurl: CC0 1.0` in archive.org's metadata and sit
+in the `ServantsOfKnowledge` and `JaiGyan` collections (not the TamilVirtualAcademy collection). Both
+are third-party uploads rather than publisher releases. The item metadata is the licence basis
+recorded here; the CC0 declaration is not being treated as a stronger statement than it is.
+
+**Decision.**
+
+1. **S2PT is retired.** Remove it from the active source set and every code path. The S2PT-specific
+   part of D-008 ("keep I2PT") and the remaining S2PT licence-gap part of D-017 are superseded by
+   this entry; the registry principle in D-017 stands. S2PT is not to be used as a fallback.
+2. **The two editions are one logical source, two artifacts.** Working source id
+   `pavanar_neelambikai`; working display name **Pavanar–Neelambikai தனித்தமிழ் lexicon**. Every
+   candidate must cite the artifact (A or B) and the leaf/page. The two artifacts are not to be
+   collapsed into one unattributed entry.
+3. **Role.** It is the gold/anchor source for **native-equivalent candidates** and a positive,
+   non-etymological signal that a headword was treated as a borrowing. It is **not** a grammar
+   authority (D-031 and Tholkappiyam-first are unchanged), not a dictionary of meanings, and not an
+   etymology source. In particular, membership does not identify the source language; item B is
+   explicitly வடசொல், while item A includes English and other loans.
+4. **Gold is a role, not a grade upgrade.** The source is anchor-tier; its evidential grade is
+   **B**, a named-author/published twentieth-century lexical work, not a classical primary text
+   (the rubric's A). This matches the existing Pavanar grammar grade. “Gold” here means the source of
+   record for its claim type. If Saran wants a grade-rubric change, that is a separate ruling.
+5. **The source is not the same thing as current usage.** These are prescriptive தனித்தமிழ் works.
+   Candidates are attested alternatives from these editions; return them with that provenance and
+   do not present them as the only correct modern term.
+
+**Pin and implementation (pending — Claude Code).** Pin both items as version-locked artifacts:
+record the archive ids, ARKs, item metadata, chosen files and SHA-256 hashes in code
+`data/PINS.md`; add a builder with `--verify`; store a derived lexicon under the code repo's
+equivalents data; add the source registry entry; and wire it in place of S2PT. The page image is the
+authority — both items have automated page-number confidence 0 and OCR errors, so the leaf map and
+any entry used as gold must be read against the page. Re-run the tests and the quality sweep and
+report the coverage/accuracy delta. No code files were changed by this design entry.
+
+The code repo's README/CLAUDE, the design `CODE-STATUS.md`, `LICENSING.md` and the source registry,
+the website `/sources` copy and presentation material still name S2PT until that pin lands; update them
+in the implementation PR. This design entry does not silently relabel them.
+
+**Contract effect.** `docs/product/PRODUCT-CONTRACT.md` is updated: S2PT stays forbidden; the
+two-edition gold lexicon replaces it for `native_equivalent` and borrowed-word evidence; native
+equivalents return to the alpha. Per-sense `tamil_alternatives` from Wiktionary remain out of alpha.
+
+*Status: active — source selected; code pin and implementation pending.* *Links: D-008 (S2PT
+"keep" part superseded), D-017 (registry principle stands; S2PT-gap part superseded), D-031
+(Pavanar grammar role unchanged); [source record](sources/lexicon/pavanar-neelambikai/README.md).*
 

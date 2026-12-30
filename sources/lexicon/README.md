@@ -1,8 +1,18 @@
 # Lexicon sources — what has been assessed
 
-No lexicon is integrated yet. This file records what was evaluated and why it failed, so the same
-1.25 GB download does not happen twice. Method for integrating any lexicon:
-[INTEGRATING-A-LEXICON.md](../INTEGRATING-A-LEXICON.md). Licence findings: D-016, D-017.
+No lexicon is integrated yet. One is selected for integration (D-032); this file records that
+selection and the sources evaluated and rejected, so the same 1.25 GB download does not happen twice.
+Method for integrating any lexicon: [INTEGRATING-A-LEXICON.md](../INTEGRATING-A-LEXICON.md).
+Licence findings: D-016, D-017, D-032.
+
+## Selected for integration — 2026-12-29 (D-032)
+
+The selected replacement for S2PT is the two-edition **Pavanar–Neelambikai தனித்தமிழ் lexicon**:
+Pavanar's words compiled by வள்ளுவர் வள்ளலார் வட்டம், and T. Neelambikai Ammaiyar's 1938 வடசொல்
+abridgement. Both archive.org items declare CC0 1.0. It is one logical source, two artifacts, selected
+as anchor-tier gold for native equivalents and borrowed-word evidence. **The code pin and page
+verification are pending.** Details and the attribution correction:
+[pavanar-neelambikai/README.md](pavanar-neelambikai/README.md).
 
 ## Assessed 2026-08-08 — and rejected
 

@@ -74,8 +74,8 @@ datasets that grow — treat as evolving and refresh periodically.
 
 - **Tamil loan-words classification dataset (Kaggle, "muthua")** — labelled English↔Tamil loanword data;
   base for detecting English borrowings.
-- **Indic-To-Pure-Tamil** (`narVidhai/Indic-To-Pure-Tamil`) — mappings from borrowed Indic (Sanskrit-origin)
-  words to pure-Tamil equivalents; a practical native-vs-வடசொல் reference.
+- **S2PT — retired (D-032).** The former community Sanskrit→Tamil lists are stale and are no longer a
+  source; do not add or use S2PT. The selected anchor replacement is in §6.
 - **Tamil Glossary Dataset** (`osf.io/ngt6v`) — glossary data for origin/meaning cross-checks.
 - **Indo-Aryan / Sanskrit loanword scholarship** — the framework + word lists. Tholkappiyam names Sanskrit
   borrowings **வடசொல்**; loanwords are **தற்சமம்** (little change) vs **தற்பவம்** (adapted to Tamil phonology).
@@ -128,16 +128,20 @@ computer). The authority here is the **கலைச்சொல் / தனி�
 Hard rule: only suggest an equivalent that one of these attests; never invent a coinage. Return ranked
 candidates with source + register (technical / literary / everyday); explicit gap when none.
 
-- **Indic-To-Pure-Tamil** (`narVidhai/Indic-To-Pure-Tamil`) *(evolving)* — Sanskrit/Indic வடசொல் → pure-Tamil
-  equivalents. Primary map for வடசொல் substitution.
+- **Pavanar–Neelambikai தனித்தமிழ் lexicon** *(anchor; gold replacement for S2PT, D-032)* — the source
+  of record for native-equivalent candidates. One logical source, two CC0 1.0 archive.org artifacts:
+  Pavanar's words compiled by வள்ளுவர் வள்ளலார் வட்டம் (`20200702_20200702_0523`), and T. Neelambikai
+  Ammaiyar's 1938 வடசொல் abridgement (`vvv_20200701_20200701_2034`), not by Pavanar. Cite artifact +
+  leaf/page. The code pin and page-verified extraction are pending; see
+  `sources/lexicon/pavanar-neelambikai/README.md`.
 - **Tamil Virtual Academy (TVA) கலைச்சொல்** *(anchor)* — academic terminology glossaries; established
   technical coinages (கணினி, தொலைபேசி, மின்னஞ்சல்…). `tamilvu.org`.
 - **Tamil Nadu Govt / Anna University கலைச்சொல் அகராதி** *(anchor)* — official scientific & administrative
   terminology. Stable, citable; a strong anchor for technical loans (esp. English).
 - **Tamil Wiktionary** *(evolving)* — frequently lists தனித்தமிழ்/native equivalents and usage; pull + cache.
-- **தனித்தமிழ் lexicons / movement lists** *(evolving)* — the Devaneya Pāvāṇar (மொழிஞாயிறு பாவாணர்) school and
-  தனித்தமிழ் இயக்கம் equivalent lists. Useful but **opinionated** — mark register and note when a coinage is
-  purist rather than common usage.
+- **Other/unpinned தனித்தமிழ் lexicons and movement lists** *(evolving)* — outside the pinned D-032
+  source. Useful but **opinionated**; mark register and note when a coinage is purist rather than
+  common usage.
 - **Loanword classification + glossary datasets** *(evolving)* — the Kaggle Tamil loan-words set, Tamil
   Glossary Dataset (`osf.io/ngt6v`), catalogued in `tamil-nlp-catalog`'s "Pure Tamil" section.
 
@@ -161,13 +165,13 @@ Portuguese/Urdu/Marathi/Telugu loans, where "no attested equivalent" is a freque
 |---|---|---|---|
 | `normalized` | — | open-tamil / Nisaba | — |
 | `origin.class` (இயற்சொல்/…/வடசொல்) | evolving + anchor | Thamizhi Validator + loanword data | **Tholkappiyam** rule, lexicon etymology |
-| `origin.borrowed_from` | evolving | loanword datasets (Kaggle, Indic-To-Pure-Tamil) | Indo-Aryan loanword scholarship |
+| `origin.borrowed_from` | evolving | loanword datasets and Wiktionary etymology | the D-032 lexicon signals a listed borrowing; it does not name the source language |
 | `lemma` / root | anchor | ThamizhiMorph (rule-based) | open-tamil stemmer |
 | `pos` / `grammar.case` | anchor | ThamizhiMorph (+ ThamizhiPOSt) | UD treebank |
 | `meaning` | anchor → evolving | Madras Tamil Lexicon → Tamil Wiktionary | AU-KBC WordNet, Cologne OTL |
 | `formation.components` | anchor | ThamizhiMorph tags → **Tholkappiyam** elements, Nannūl six-part labels | — |
 | `grammar` (rule explanation) | anchor | **Tholkappiyam** (Nannūl fallback) | — |
-| `native_equivalent` (only if non-native) | anchor → evolving | கலைச்சொல்/TVA/govt terminology → Indic-To-Pure-Tamil, Wiktionary, தனித்தமிழ் lists | attestation required; explicit gap if none |
+| `native_equivalent` (only if non-native) | anchor → evolving | Pavanar–Neelambikai gold lexicon (D-032) → கலைச்சொல்/TVA/govt terminology, Wiktionary, other தனித்தமிழ் lists | attestation required; explicit gap if none |
 
 Rule of thumb: a field with no source here is a field the server cannot honestly fill yet — pull from the
 evolving tier, and if that also misses, report the gap.

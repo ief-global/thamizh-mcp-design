@@ -1,13 +1,14 @@
 # Thamizh MCP — DESIGN (top-level program document)
 
 > The front door of `ief-global/thamizh-mcp-design`.
-> Revised **2026-08-10** (second review: status reconciliation + generation track added).
+> Revised **2026-08-10** (second review: status reconciliation + generation track added); source
+> update **2026-12-29** (D-032).
 > Supersedes `TAMIL-HIGH-RESOURCE-ROADMAP.md` as the program map.
 >
 > **Companion docs** — `Thamizh-MCP-blueprint.md` (server spec) · `CODE-STATUS.md` (what is actually
 > built, written from the code side) · `Glossary.md` (morphology terms in Tamil-grammar language —
 > read this if any term below is unfamiliar) · `DECISIONS.md`
-> (append-only decision log, D-000…D-013) · the four skills (builder v6, eval, data-curation, release).
+> (append-only decision log, D-000…D-032) · the four skills (builder v6, eval, data-curation, release).
 
 ## How to read this document
 
@@ -119,7 +120,8 @@ implementation (does less, truthfully) rather than a principle violation.
 ### 3.2 Known divergences the design side must keep in view 🟡
 
 1. **`classify_origin` is a rule-based subset** of the D-002 design. It uses Grantha-character detection,
-   Tholkappiyam முதல்/இறுதி எழுத்து phonotactics, FST native-parse, and I2PT attestation — but **not** the
+   Tholkappiyam முதல்/இறுதி எழுத்து phonotactics, FST native-parse, and S2PT attestation (now retired;
+   D-032) — but **not** the
    Thamizhi Word Validator and **not** a loanword dataset (neither is vendored yet). Consequence:
    borrowings that carry no orthographic marker return an honest `unknown` — புத்தகம் (Sanskrit but written
    in pure Tamil script) is the canonical example. Fixing this is roadmap item **N5**.
@@ -169,13 +171,23 @@ Sources sit in one of two tiers, because they are maintained completely differen
 ### 4.1 Locked and pinned ✅
 
 - **ThamizhiMorph FSTs** @ commit `adbacced` — morphological analysis and lemma. Anchor.
-- **Indic-To-Pure-Tamil (I2PT)** @ `f734646`, 2,063 mappings — native-equivalent suggestions. Anchor,
-  but **deliberately provisional**: the upstream project is stale (years since last activity) and is to
-  be superseded by authenticated gold sources (TVA / government கலைச்சொல்). The `SourceAdapter`
-  interface makes that a drop-in swap. MIT, cleared (D-012).
+- **S2PT — retired (D-032, 2026-12-29).** The old community Sanskrit→Tamil lists (formerly I2PT) are
+  stale and are no longer a source; do not use them. The selected replacement is in §4.1a.
 - **Tamil Wiktionary** — meanings and `{{சொல்வளம்N}}` synonym templates. Evolving tier. CC BY-SA,
   cleared for public serving with attribution; the content stays CC BY-SA and is never relicensed.
 - **Curated verb paradigm table** — anchor tier, consulted only on FST miss (see §3.1).
+
+### 4.1a Selected replacement — pin pending (D-032)
+
+- **Pavanar–Neelambikai தனித்தமிழ் lexicon.** One logical source combining two archive.org items,
+  both of which declare CC0 1.0:
+  - Pavanar's words, compiled by வள்ளுவர் வள்ளலார் வட்டம் (item `20200702_20200702_0523`);
+  - T. Neelambikai Ammaiyar's 1938 வடசொல் abridged lexicon
+    (item `vvv_20200701_20200701_2034`), **not by Pavanar**.
+  It is the selected gold/anchor source for native-equivalent candidates and borrowed-word evidence
+  (not grammar or meaning; membership does not identify a source language). The code pin, leaf map
+  and page-verified extraction are pending. Details:
+  `sources/lexicon/pavanar-neelambikai/README.md`.
 
 ### 4.2 Adopted but not yet obtained 🔲
 
@@ -188,8 +200,8 @@ Sources sit in one of two tiers, because they are maintained completely differen
   data distribution and verify its licence — not on Hugging Face, no public GitHub repo found; the paper
   PDF and its authors are the lead.
 - **Madras University Tamil Lexicon** and **TVA / government கலைச்சொல் glossaries** — offline snapshots,
-  anchor tier. Terms still to be confirmed. These are the authenticated sources that will retire I2PT's
-  provisional status.
+  anchor tier. Terms still to be confirmed. TVA remains the planned source for modern technical
+  terminology; retiring S2PT is now D-032's job, not theirs.
 - **Digitized Tholkappiyam + Nannūl** — Saran chose **Project Madurai** (2026-07-19) as the edition to
   pin, enabling நூற்பா-level citation. No verse numbers are to be hardcoded from memory.
 
@@ -197,8 +209,9 @@ All four are batched into a single **network-open sourcing session** (roadmap it
 
 ### 4.3 Where equivalents coverage actually grows
 
-Not from Aalamaram. From: TVA/government கலைச்சொல் snapshots (anchor) + Tamil Wiktionary synonym-template
-mining (evolving; the adapter already parses the template format) + I2PT as-is.
+Not from Aalamaram. From: the D-032 Pavanar–Neelambikai lexicon (anchor; primary), TVA/government
+கலைச்சொல் snapshots (planned anchor), and Tamil Wiktionary synonym-template mining (evolving; the
+adapter already parses the template format).
 
 ---
 
@@ -206,7 +219,7 @@ mining (evolving; the adapter already parses the template format) + I2PT as-is.
 
 | Platform | Carries | Why there |
 |---|---|---|
-| GitHub `ief-global` | code (public), design (private), pinned anchor data, releases | version control, PRs, registry listings |
+| GitHub `ief-global` | code (public), design (public since 2026-08-02), pinned anchor data, releases | version control, PRs, registry listings |
 | HF `ief-global` | curated gold datasets (gold / silver / disputed splits, cards, versions) · Spaces demo · eventually the SLM | data versioning and discovery where the ML community actually looks; free demo hosting |
 
 **White-space finding (2026-07-18 survey).** Hugging Face's Tamil shelf is speech/ASR/TTS, raw corpora,
@@ -408,8 +421,9 @@ TVA snapshot terms. Licensing itself is **settled** (D-012) — do not reintrodu
   `sources/INTEGRATING-A-LEXICON.md`.
 - **D-011 CLOSED 2026-08-02:** the Project Madurai Tholkappiyam/Nannūl editions ARE pinned. No
   longer an open task.
-- **S2PT licence gap (D-017):** the வடசொல் word-lists we vendor have **no stated upstream
-  licence**; an earlier "MIT" claim was withdrawn. The one genuine licence gap we ship.
+- **S2PT retired (D-032):** the வடசொல் word-lists are no longer a source; they are stale and are
+  replaced by the Pavanar–Neelambikai lexicon. The replacement's CC0 1.0 is declared on both
+  archive.org items; the code pin and page verification are pending.
 
 **Honesty debt — say it out loud until fixed.** Sandhi joins are unnamed where no confident rule
 fires (M4). Defensible, but only if we state it rather than let a user assume otherwise.

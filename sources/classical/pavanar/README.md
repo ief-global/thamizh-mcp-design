@@ -26,3 +26,8 @@ Rebuild from this mirror (code repo):
 Other volumes of the களஞ்சியம் series in the same collection that bear on this work: 17, 18, 20
 (வேர்ச்சொற் கட்டுரைகள் 1, 2, 4), 21 (சொல்லாராய்ச்சிக் கட்டுரைகள்), 37 (சுட்டு விளக்கம்), 41 (இலக்கணக்
 கட்டுரைகள்).
+
+**Not this folder:** the D-032 equivalent lexicon (Pavanar's words compiled by வள்ளுவர் வள்ளலார்
+வட்டம், plus T. Neelambikai Ammaiyar's 1938 வடசொல் abridgement) is a separate source under
+[`../../lexicon/pavanar-neelambikai/`](../../lexicon/pavanar-neelambikai/README.md). That item is
+CC0 1.0 and selected as the S2PT replacement; it is not part of these CC BY-SA grammar scans.

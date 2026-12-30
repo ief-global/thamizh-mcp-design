@@ -7,6 +7,12 @@
 **Method:** written Q&A, followed by the critic's analysis. Answers are lightly copy-edited for
 readability; meaning is unchanged. Subsequent decisions and corrections are in the last section.
 
+> **Later same day:** the S2PT replacement question was resolved by D-032. The source selected is the
+> two-edition Pavanar–Neelambikai lexicon described in
+> [`sources/lexicon/pavanar-neelambikai/README.md`](../../sources/lexicon/pavanar-neelambikai/README.md).
+> The source check corrected the author attribution: item B is by T. Neelambikai Ammaiyar, not by
+> Pavanar, and item A is a compilation of Pavanar's words. See D-032.
+
 > Read the product contract first if you are building. Read this if you are reviewing, challenging,
 > or extending the design. The contract is the target; this file is the reasoning and memory behind it.
 
@@ -318,8 +324,9 @@ The critic's claims are hypotheses too. These results would weaken or overturn t
 - A semantic audit shows near-zero claim-to-verse mapping errors, making that audit lower priority.
 - Real developer demand is for MCP clients, not a service API.
 - The gold-data flywheel produces verified new claims at low review cost.
-- Replacing S2PT with TVA/archive.org material resolves the equivalent layer and makes
-  native-equivalent data safe and current.
+- The selected S2PT replacement (D-032) survives page verification, gives better equivalent coverage
+  and origin evidence than S2PT, and is usable without a new licence problem. It is selected; the
+  measurement is still ahead.
 
 ## Decisions and corrections after the interview (2026-12-29)
 
@@ -335,7 +342,14 @@ The critic's claims are hypotheses too. These results would weaken or overturn t
   excludes S2PT from all paths, including its current use as an origin signal.
 - **Alpha scope accepted:** REST-only, invite-only, existing engine, no context/MCP/generation, no new
   sources, no durable request logging, explicit opt-in for live enrichment. See the contract for the
-  binding list.
+  binding list. Later the same day D-032 added the one allowed new source and restored
+  `native_equivalent`; the per-sense Wiktionary alternatives stay out.
+- **S2PT replacement (later 2026-12-29, D-032):** the replacement is the two-edition
+  Pavanar–Neelambikai lexicon: Pavanar's words compiled by வள்ளுவர் வள்ளலார் வட்டம், and T. Neelambikai
+  Ammaiyar's 1938 வடசொல் abridgement. Both archive.org items declare CC0 1.0. They are one logical
+  source with two artifacts. The code pin and page verification are pending. The title pages contradict
+  the brief's "Pavanar author" description for item B; the actual attribution is recorded in D-032 and
+  the source record.
 
 ## Documentation drift observed
 
@@ -348,9 +362,10 @@ as a permanent claim; fix it in the owning repo.
 ## Open questions
 
 1. Does Saran accept the alpha product contract as written?
-2. Which TVA/archive.org source replaces S2PT, and does it cover both equivalent candidates and the
-   origin signal that S2PT currently supplies? The
-   [TamilVirtualAcademy collection](https://archive.org/details/TamilVirtualAcademy) is the lead.
+2. **Resolved later 2026-12-29 by D-032:** the replacement is the two-edition Pavanar–Neelambikai
+   lexicon. Remaining: code pin and page verification; confirm the actual attributions and whether the
+   Pavanar compilation's secondary status is acceptable as gold. See
+   [`sources/lexicon/pavanar-neelambikai/README.md`](../../sources/lexicon/pavanar-neelambikai/README.md).
 3. Should live enrichment be on by default at launch, or strictly opt-in as the contract says?
 4. What review cadence does the critic follow: every alpha change, or milestone gates?
 5. Which usage evidence can the alpha collect without storing user words? The contract allows only

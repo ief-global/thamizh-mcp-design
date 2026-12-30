@@ -203,3 +203,9 @@ current when it is a plan. Full rationale in `DECISIONS.md`.
 - **Grammar concept map** (`thamizh-mcp/data/grammar/concept_map.json`) — every concept the decoder
   relies on, tied to the நூற்பா that *states* it, with anything merely *inferred* marked as such and
   awaiting ruling. Built because recall had already been mistaken for citation once.
+- **D-032 — S2PT is retired and replaced by the Pavanar–Neelambikai தனித்தமிழ் lexicon.** The
+  selected source is the two-edition archive.org set (Pavanar's words compiled by வள்ளுவர் வள்ளலார்
+  வட்டம்; T. Neelambikai Ammaiyar's 1938 வடசொல் abridgement, not by Pavanar), both CC0 1.0 in item
+  metadata. The §4/§6 rows above record the 2026-08 as-built state and still show S2PT; D-032 is the
+  selected replacement, with the code pin pending. Details: `DECISIONS.md` D-032 and
+  `sources/lexicon/pavanar-neelambikai/README.md`.

@@ -117,9 +117,10 @@ A good v1 grounding stack, mapped to the five output concerns:
 - **Formation:** ThamizhiMorph FST analysis (handles Sandhi) decoded into பகுபத உறுப்புகள்
   (பகுதி, விகுதி, இடைநிலை, சாரியை, சந்தி, விகாரம்).
 - **Grammar:** ThamizhiMorph POS + case tag, explained through Tholkappiyam's rules (Nannūl fallback).
-- **Native equivalent:** triggered only when origin ≠ native. Look up attested equivalents in
-  Indic-To-Pure-Tamil (Sanskrit/Indic), official கலைச்சொல் / Tamil Virtual Academy terminology, Tamil
-  Wiktionary, and தனித்தமிழ் lists — return ranked candidates with source + register; explicit gap when none.
+- **Native equivalent:** triggered only when origin ≠ native. Look up attested equivalents first in
+  the pinned Pavanar–Neelambikai gold lexicon (D-032; the S2PT replacement), then official கலைச்சொல் /
+  Tamil Virtual Academy terminology, Tamil Wiktionary, and other தனித்தமிழ் lists — return ranked
+  candidates with source + register; explicit gap when none. S2PT is retired; do not use it.
 
 ---
 
@@ -237,7 +238,8 @@ system prompt, not just the build process.
 - **Suggest only attested native equivalents (objective 5).** The equivalent-suggestion feature is the
   highest hallucination risk in the server, because a fluent model will happily coin a plausible-but-fake
   Tamil word. The rule: recommend an equivalent **only** when an authority (a கலைச்சொல்/terminology glossary,
-  a தனித்தமிழ் lexicon, an attested dictionary/Wiktionary entry, Indic-To-Pure-Tamil) attests it. Return
+  a தனித்தமிழ் lexicon — specifically the pinned Pavanar–Neelambikai gold lexicon (D-032) — or an attested
+  dictionary/Wiktionary entry) attests it. Return
   ranked candidates with their source and register (technical / literary / everyday); when none is attested,
   return an explicit "no attested equivalent" — do not invent one. Its authority is the கலைச்சொல்/தனித்தமிழ்
   tradition, not Tholkappiyam. Equivalents are often debated and one-to-many — surface the options, don't
