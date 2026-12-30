@@ -15,8 +15,11 @@ Reference documents used to build (and audit) the grammar rule tables that ship 
 - **Dictionaries and lexicons** are a third case again: some may not be redistributed *or* served,
   only consulted and cited. See **[INTEGRATING-A-LEXICON.md](INTEGRATING-A-LEXICON.md)** — how a
   lexicon becomes a grounded source, what the three redistribution modes are, and why the Madras
-  Tamil Lexicon (CC BY-NC-ND) is consult-and-cite only. **[lexicon/](lexicon/)** records which
-  lexicons have been assessed and rejected, so the same evaluation is not repeated.
+  Tamil Lexicon (CC BY-NC-ND) is consult-and-cite only. **[lexicon/](lexicon/)** records what has
+  been selected or assessed and why, so the same evaluation is not repeated. The selected D-032
+  replacement is **Pavanar–Neelambikai**: two active CC0 artifacts, plus the full Neelambikai work
+  accepted for later primary (PDM 1.0, D-033). The code pin is pending. See
+  [lexicon/pavanar-neelambikai/README.md](lexicon/pavanar-neelambikai/README.md).
 - **Where a source's terms are unstated, we ask in writing** rather than assume. Letters and
   replies live in **[correspondence/](correspondence/)**; granted terms are then recorded in the
   code repo's `data/PINS.md` and `LICENSING.md`, which remain the authority.
@@ -41,8 +44,10 @@ sources/
 │   ├── A021-sol/           சொல்   — A0211 பெயர்ச்சொல் · A0212 வினைச்சொல்
 │   │                                A0213 இடைச்சொல், உரிச்சொல் · A0214 சொற்றொடரியல்
 │   └── CITATION.md         how to cite a TVA lesson inside a rule table
-└── classical/              PINNED (D-011 closed): Tholkappiyam + Nannūl, Project Madurai
-                            → artifacts live in thamizh-mcp/data/classical/
+├── classical/              PINNED (D-011 closed): Tholkappiyam + Nannūl, Project Madurai
+│                            → artifacts live in thamizh-mcp/data/classical/
+└── lexicon/                selected/rejected lexicon records
+    └── pavanar-neelambikai/  D-032/D-033 gold replacement for S2PT (A/B CC0 active; C PDM later; pin pending)
 ```
 
 ⚠️ The எழுத்து course is **C021**, not A011. This file previously said `A011-eluthu` / `A0111`–`A0114`;

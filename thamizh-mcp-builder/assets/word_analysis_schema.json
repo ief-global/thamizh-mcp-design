@@ -111,7 +111,7 @@
             "required": ["equivalent", "source", "attestation"],
             "properties": {
               "equivalent": { "type": "string" },
-              "source": { "type": "string", "description": "Authority attesting this equivalent (கலைச்சொல்/TVA/govt, Indic-To-Pure-Tamil, Wiktionary, தனித்தமிழ் list)." },
+              "source": { "type": "string", "description": "Authority attesting this equivalent (Pavanar–Neelambikai gold lexicon D-032, கலைச்சொல்/TVA/govt, Wiktionary, other தனித்தமிழ் list)." },
               "tier": { "type": "string", "enum": ["anchor", "evolving"] },
               "register": { "type": "string", "enum": ["technical", "literary", "everyday"] },
               "attestation": { "type": "string", "enum": ["attested", "proposed"], "description": "attested = used by an authority; proposed = purist/movement coinage, not established usage." },

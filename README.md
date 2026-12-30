@@ -23,6 +23,7 @@ Built by the nonprofit [International Educational Foundation](https://ief-global
 | [`CODE-STATUS.md`](CODE-STATUS.md) | What is actually live in the server, read across from the code side. |
 | [`STATE.md`](STATE.md) | Where each ief-global work stream stands (server, site, wiki, IEF website), with what waits on a ruling. |
 | [`docs/README.md`](docs/README.md) | Index of every design, plan and decision document, and the [working rules](docs/session-rules.md) for contributors' sessions. |
+| [`docs/product/PRODUCT-CONTRACT.md`](docs/product/PRODUCT-CONTRACT.md) | The one-page alpha API contract; normative for the first research-preview build. |
 
 ## The rules this project does not bend
 

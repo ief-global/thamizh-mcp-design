@@ -24,8 +24,9 @@ Run before every rung that exposes code, data, or served content (checklist deta
 `references/release-checklist.md` §1):
 
 1. ThamizhiMorph FSTs — Apache-2.0: attribution present in NOTICE + README + CITATION.cff.
-2. Indic-To-Pure-Tamil CSVs — vendored & public already; **verify upstream MIT** (open item in
-   `data/PINS.md` and NEXT-SESSION) — do this first, it's overdue.
+2. S2PT — retired (D-032); remove it from the release. The active Pavanar–Neelambikai A/B set must be
+   pinned (two CC0 1.0 archive.org items), page-verified and tested before rung 1. The full
+   Neelambikai work (D-033) is not part of alpha and is not required for this release.
 3. Tamil Wiktionary — CC BY-SA: cache is gitignored (not shipped) — keep it that way; a *hosted*
    instance serving cached Wiktionary-derived text triggers share-alike/attribution duties → resolve
    before rung 2, document the position in the repo.

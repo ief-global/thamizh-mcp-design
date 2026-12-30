@@ -17,7 +17,7 @@ All rows: NFC Unicode, `sources` mandatory, one row per (word, claim).
 ```json
 {"word": "புத்தகம்", "origin_class": "வடசொல்", "borrowed_from": "Sanskrit (pustaka)",
  "confidence": "attested", "alternatives": [],
- "sources": [{"name": "Indic-To-Pure-Tamil", "tier": "evolving", "ref": "f734646", "date": "2026-07-02"}]}
+ "sources": [{"name": "Pavanar–Neelambikai gold lexicon (D-032)", "tier": "anchor", "ref": "<pinned artifact + leaf>", "date": "pending pin"}]}
 ```
 Disputed words go to the `disputed` split with ALL competing claims in `alternatives`, none promoted.
 
@@ -47,7 +47,7 @@ Disputed words go to the `disputed` split with ALL competing claims in `alternat
 |---|---|---|
 | ThamizhiMorph FST output | Apache-2.0 | Yes, with attribution (cite Sarveswaran/Dias/Butt 2021) |
 | Our own analyses/decoder output | Apache-2.0 (repo) | Yes |
-| Indic-To-Pure-Tamil CSVs | MIT — **still "verify" per data/PINS.md** | After verification: yes, attribute |
+| Pavanar–Neelambikai active lexicon (D-032) | A/B CC0 1.0 per item metadata — **pin pending**; D-033 full work is PDM 1.0, later primary, not alpha | After the code pin: yes, attribute A/B; S2PT retired |
 | Tamil Wiktionary | CC BY-SA | Derived facts: yes with attribution AND the dataset (or split) must be BY-SA-compatible; never bulk-copy entry text |
 | Madras Tamil Lexicon (DSAL) | Check terms — unresolved (blueprint §10) | NOT until resolved; exclude or hold |
 | TVA / govt கலைச்சொல் | Check per glossary | Attested single-term facts generally citable; verify before bulk export |

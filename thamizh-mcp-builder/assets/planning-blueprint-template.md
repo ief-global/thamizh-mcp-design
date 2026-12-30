@@ -33,7 +33,7 @@
 | meaning | anchor→evolving | Madras Lexicon → Tamil Wiktionary | AU-KBC WordNet | |
 | formation | anchor | ThamizhiMorph → Tholkappiyam elements + Nannūl labels | | |
 | grammar | anchor | **Tholkappiyam** (Nannūl fallback) | | |
-| native_equivalent (non-native only) | anchor→evolving | கலைச்சொல்/TVA/govt → Indic-To-Pure-Tamil, Wiktionary, தனித்தமிழ் | attestation required | "no attested equivalent" |
+| native_equivalent (non-native only) | anchor→evolving | Pavanar–Neelambikai gold lexicon (D-032) → கலைச்சொல்/TVA/govt, Wiktionary, other தனித்தமிழ் | attestation required | "no attested equivalent" |
 
 ## 5. Enrichment & maintenance strategy
 - **Knowledge store:** local cache (e.g. SQLite) keyed by normalized word; each field stored with source,
