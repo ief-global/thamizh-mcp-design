@@ -6,11 +6,15 @@ evidence, so check the work itself.
 
 ## What to review
 
-- **PR:** https://github.com/ief-global/thamizh-mcp/pull/40 into `develop`. Reviewed head: `914378d`.
+- **PR:** https://github.com/ief-global/thamizh-mcp/pull/40 into `develop`. Head to review: `914378d`.
   - `aed98b1` replaces S2PT with the Pavanar–Neelambikai lexicon.
   - `1147635` adds the REST API.
   - `914378d` adds the review-request step to `CLAUDE.md`.
 - **Contract:** `docs/product/PRODUCT-CONTRACT.md` v0.1, accepted by Saran on 2026-12-30; D-032 and D-033.
+- **Companion:** design PR https://github.com/ief-global/thamizh-mcp-design/pull/26. It records the acceptance
+  (status line only, no requirement changed), adds D-034, and adds the review-request step to your review
+  protocol. Until it merges, read these files on its branch, `claude/inspiring-feynman-dy5hd3`. Please object
+  to anything in it that oversteps.
 
 ## How I read the contract
 
