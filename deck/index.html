@@ -134,7 +134,7 @@
   </div>
   <p class="lede">Both recorded in our own A/B tests, asked in Tamil, with no tool attached.</p>
 </section>
-<div class="notes" data-for="2">The second box is the killer. Not a wrong answer picked from real options — fabricated Tamil, delivered fluently. That is the failure mode this project exists to remove. Correct answer for ஜன்னல் is சாளரம்.</div>
+<div class="notes" data-for="2">The second box is the killer. Not a wrong answer picked from real options — fabricated Tamil, delivered fluently. That is the failure mode this project exists to remove. Our cited answer for ஜன்னல் is பலகணி (lexicon A, leaf 28). If someone offers சாளரம், agree that it may be good Tamil: our pinned books just don't list it.</div>
 
 <!-- 3 ───────────────────────────────────────────────── -->
 <section class="slide" data-n="3">
@@ -222,11 +222,9 @@
   <h2 class="ta">அகராதி</h2>
   <table>
     <tr><th>Equivalent</th><th>Attested in</th></tr>
-    <tr><td class="ta" style="font-size:3.2vh">அகரவரிசை</td><td class="muted">viruba · tamilmandram</td></tr>
-    <tr><td class="ta" style="font-size:3.2vh">அகரநிரல்</td><td class="muted">tamilmandram</td></tr>
-    <tr><td class="ta" style="font-size:3.2vh">அகரமுதலி</td><td class="muted">tamilmandram</td></tr>
+    <tr><td class="ta" style="font-size:3.2vh">அகரவரிசை</td><td class="muted">Neelambikai Ammaiyar, 1938 · artifact B, leaf 2</td></tr>
   </table>
-  <p class="lede">Every candidate names the glossary that attests it.
+  <p class="lede">Every candidate names the book and page that attests it.
      The machine is <strong>structurally incapable</strong> of coining a word here.</p>
 </section>
 <div class="notes" data-for="7">The merge layer drops any candidate lacking an attestation source. That is enforced in code, not by prompting.</div>
@@ -255,9 +253,9 @@
   <h2 class="ta">புத்தகம்</h2>
   <div class="out" style="border-left-color:var(--warn)">
     <strong>origin: unknown</strong><br>
-    <span class="muted">“attested as a borrowed word, but no orthographic marker distinguishes
-    <span class="ta">வடசொல்</span> from loanword — source language undetermined”</span><br><br>
-    <span class="ta">attested equivalents: நூல் · சுவடி நூல்</span>
+    <span class="muted">“treated as a borrowed word by Pavanar–Neelambikai <span class="ta">தனித்தமிழ்</span> lexicon …
+    it does not say which language the word came from”</span><br><br>
+    <span class="ta">attested equivalents: சுவடி · நூல்</span>
   </div>
   <p class="lede">Everyone here knows this is from Sanskrit <em>pustaka</em>.
      <strong>The tool won’t claim it</strong> — its sources can’t prove it.</p>
@@ -271,8 +269,8 @@
   <div class="flow">word → normalize
   → knowledge store (cached? serve with provenance)
   → miss: source adapters
-       <span style="color:#7a1f2b">anchors</span>   ThamizhiMorph FST · Tholkappiyam rule table · கலைச்சொல்
-       <span style="color:#2f3d6b">evolving</span>  Tamil Wiktionary · தனித்தமிழ் lists
+       <span style="color:#7a1f2b">anchors</span>   ThamizhiMorph FST · Tholkappiyam rule table · Pavanar–Neelambikai lexicon
+       <span style="color:#2f3d6b">evolving</span>  Tamil Wiktionary · English Wiktionary
   → decoder (FST tags → உறுப்பு · case → வேற்றுமை · authority tagger)
   → merge + write back
   → heads:  MCP tools  |  REST + web  |  CLI</div>
@@ -302,8 +300,8 @@
   <h2>Working — and unfinished</h2>
   <div class="stat">
     <div><b>9</b><span>MCP tools</span></div>
-    <div><b>109</b><span>automated tests</span></div>
-    <div><b>2,063</b><span>attested equivalents</span></div>
+    <div><b>513</b><span>automated tests</span></div>
+    <div><b>3,242</b><span>cited lexicon entries</span></div>
     <div><b>0</b><span>invented words</span></div>
   </div>
   <div class="cols tight" style="margin-top:3.5vh">

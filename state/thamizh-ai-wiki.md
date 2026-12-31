@@ -2,7 +2,7 @@
 
 > Stream file. Rules: [`docs/session-rules.md`](../docs/session-rules.md) ("How STATE works").
 
-**Last updated:** 2026-11-30 (default branch is now `main`)
+**Last updated:** 2026-12-30 (equivalents source renamed; PR open)
 
 ## Status
 
@@ -44,3 +44,4 @@ Read on 2026-11-29 from the `thamizh-ai-wiki` repo.
 |---|---|---|
 | 2026-11-29 | Claude (Duet thread) | Created this file from the repo's README and history |
 | 2026-11-30 | Claude (Duet thread) | Recorded the default-branch switch to `main` |
+| 2026-12-30 | Claude Code (cloud session, server stream) | Opened a PR that replaces the retired word lists with the D-032 lexicon in three pages. Nothing else was refreshed |

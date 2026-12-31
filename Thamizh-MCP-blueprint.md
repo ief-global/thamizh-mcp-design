@@ -49,20 +49,20 @@
 | Field | Tier | Chosen source | Cross-check | Failure mode |
 |---|---|---|---|---|
 | normalized | — | open-tamil (NFC + grapheme split) | Nisaba (only if needed) | reject non-Tamil input with clear error |
-| origin.class | evolving+anchor | **AS BUILT:** en.wiktionary etymology templates (D-015, primary) → Sanskrit-To-Pure-Tamil வடசொல் lists (D-017, provisional, conf 0.55) → Google Dakshina English-loan artifact (anchor, gated) → Tholkappiyam orthographic rules. *Planned but NOT wired:* Thamizhi Validator, Kaggle loanword set | **Tholkappiyam** four-class rule; per-SENSE origin for homographs (D-015) | `class: "unknown"` + evidence collected so far |
+| origin.class | evolving+anchor | **AS BUILT:** en.wiktionary etymology templates (D-015, primary) → Pavanar–Neelambikai lexicon listing (D-032: evidence of borrowing only, never names a language) → Google Dakshina English-loan artifact (anchor, gated) → Tholkappiyam orthographic rules. *Planned but NOT wired:* Thamizhi Validator, Kaggle loanword set | **Tholkappiyam** four-class rule; per-SENSE origin for homographs (D-015) | `class: "unknown"` + evidence collected so far |
 | origin.borrowed_from | evolving | loanword datasets | Indo-Aryan loanword scholarship (cite as contestable) | `null` + gap note |
 | lemma / root | anchor | ThamizhiMorph FST via flookup | open-tamil stemmer | no analysis → gap; never guess a lemma |
 | meaning | evolving | **AS BUILT:** Tamil Wiktionary pull only. Madras Lexicon is NOT wired and is BLOCKED (D-016 — CC BY-NC-ND *and* robots.txt disallows its only query endpoint) | AU-KBC WordNet, Cologne OTL — Cologne assessed 2026-08-08: glosses only, no etymology | `senses: []` + gap note |
 | formation | anchor | ThamizhiMorph tags → Tholkappiyam elements + Nannūl six-part labels | — | untagged form → gap (no invented split) |
 | grammar | anchor | **Tholkappiyam** (Nannūl fallback), encoded rule table | UD Tamil treebank (eval only) | `word_class` unknown → gap |
-| native_equivalent | evolving | **AS BUILT:** Sanskrit-To-Pure-Tamil (S2PT) lists + per-sense `tamil_alternatives` from Wiktionary synonyms (D-015). TVA/govt கலைச்சொல் is the intended ANCHOR upgrade but is still a stub — permission letter drafted, not sent | attestation required per candidate | `candidates: [], note: "no attested equivalent"` |
+| native_equivalent | anchor | **AS BUILT:** Pavanar–Neelambikai lexicon (D-032), cited by artifact and leaf + per-sense `tamil_alternatives` from Wiktionary synonyms (D-015; off in the alpha API). TVA/govt கலைச்சொல் is the intended ANCHOR upgrade but is still a stub — permission letter drafted, not sent | attestation required per candidate | `candidates: [], note: "no attested equivalent"` |
 
 Access notes (Phase 1 to make concrete): ~~Madras Lexicon has no official API — decide scrape-at-query vs offline digitized copy~~ **ANSWERED 2026-08-07 (D-016): NEITHER is available.** The ND term rules out an offline digitized copy and `robots.txt` disallows `/cgi-bin/`, which is the only query endpoint. Consult-and-cite only, pending written permission. Method for any lexicon: `sources/INTEGRATING-A-LEXICON.md`. TVA glossaries likewise need a snapshot; ThamizhiMorph FSTs are downloadable (Apache-2.0, pin release + cite Sarveswaran/Dias/Butt 2021).
 
 ### Phase 1 status (2026-07-02)
 
 - **ThamizhiMorph — LOCKED.** foma 0.10.0 + FSTs pinned @ `adbacced` in `thamizh-mcp/data/fst/` (pins:  `data/PINS.md`). Verified live: மரம்→nom; மரத்தில்→loc|soc both kept. Guesser FSTs excluded by policy.
-- **Sanskrit-To-Pure-Tamil (S2PT) — LOCKED, but PROVISIONAL.** 2,063 mappings pinned @ `f734646`. Renamed 2026-08-08: upstream is `narVidhai/Sanskrit-To-Pure-Tamil-Dictionary` and GitHub's redirect hid the old name. ⚠️ **The "MIT" licence claim was WITHDRAWN (D-017)** — upstream has no LICENSE file. The one genuine licence gap we ship.
+- **Pavanar–Neelambikai தனித்தமிழ் lexicon — LOCKED (D-032, D-034).** Two archive.org works pinned by sha256: A, Pavanar's words compiled by வள்ளுவர் வள்ளலார் வட்டம் (514 entries); B, T. Neelambikai Ammaiyar, 1938 (2,729 entries). CC0 1.0 per item metadata, set by a third-party uploader. Replaced the earlier community lists.
 - **Tamil Wiktionary — adapter built and LIVE** (httpx, timeout→honest NoEntry). The sandbox-unreachable note is obsolete: it runs against the real source on minnaham. **en.wiktionary etymology** was added later as a separate adapter and is now the primary origin signal (D-015).
 - **Madras Lexicon — CLOSED as unavailable (D-016);** see the access note above. **TVA கலைச்சொல் — still OPEN**, now with a drafted permission letter (`sources/correspondence/`) rather than a scraping plan.
 - **KnowledgeStore — DONE.** SQLite per-claim provenance, WAL, serialized writes; enrichment loop  (pull → write-back → cache-hit) proven by tests.
@@ -112,7 +112,7 @@ Core engine stays a plain library (`analyze_word(word) -> WordAnalysis`) so the 
 ## 9. Evaluation plan (Phase 4)
 
 - Fixture words: மரம் (native, simple) · மரத்தில் (inflected, sandhi split) · புத்தகம் (வடசொல் → நூல்) ·
-  கம்ப்யூட்டர் (English → கணினி) · ஜன்னல் (Portuguese → சாளரம்) ·
+  கம்ப்யூட்டர் (English → கணினி) · ஜன்னல் (Portuguese → பலகணி) ·
   a loan with NO attested equivalent (candidate: ஜிலேபி or similar Urdu/Hindi food loan — hand-verify in
   Phase 4 that no கலைச்சொல்/Wiktionary equivalent exists before locking) ·
   a disputed-origin word (candidates: உலகம் (உலகு vs Skt loka) or அரசன் (அரசு vs Skt rājan) — both have real
@@ -125,9 +125,9 @@ Core engine stays a plain library (`analyze_word(word) -> WordAnalysis`) so the 
 ## 10. Open questions / risks
 
 - ~~**Madras Lexicon access**~~ — **RESOLVED 2026-08-07 (D-016):** CC BY-NC-ND 2.0 *and* robots-blocked. Consult-and-cite only; neither scraping nor an offline copy is open to us.
-- **TVA/govt கலைச்சொல் access** — **still OPEN**, and now the highest-value sourcing task: it would retire the S2PT licence gap. Permission letter drafted (`sources/correspondence/`), not sent. A CC0 precedent exists via TVA's Wikimedia collaboration.
+- **TVA/govt கலைச்சொல் access** — **still OPEN**, and now the highest-value sourcing task: it would add modern technical terms, which the pinned lexicon lacks. Permission letter drafted (`sources/correspondence/`), not sent. A CC0 precedent exists via TVA's Wikimedia collaboration.
 - ~~**Wiktionary licence**~~ — **RESOLVED 2026-07-26 (D-012):** CC BY-SA is cleared for use *including public serving*, with attribution, never relicensed. Caching is fine. Do not reintroduce this as a blocker.
-- **NEW — source provenance is not yet systematic (D-017 ask, unbuilt).** S2PT was quietly load-bearing with no stated licence for weeks. The fix is a machine-readable source registry with confidence capped by source GRADE and the grade surfaced in the answer. Framing: authenticity comes from every claim carrying a graded, citable provenance the user can check — not from every source being impeccable.
+- **NEW — source provenance is not yet systematic (D-017 ask, unbuilt).** A community word list, retired since, was quietly load-bearing with no stated licence for weeks. The fix is a machine-readable source registry with confidence capped by source GRADE and the grade surfaced in the answer. Framing: authenticity comes from every claim carrying a graded, citable provenance the user can check — not from every source being impeccable.
 - **Evolving-source quality** — cross-check discipline is the guardrail; monitor the low-confidence rate.
 - **Objective 5 hallucination risk** — highest in the server; attested-only + merge-layer drop is the defense.
 - **Origin disputes** — report competing claims in `alternatives`; never adjudicate.
@@ -194,7 +194,7 @@ current when it is a plan. Full rationale in `DECISIONS.md`.
 - **D-016 — tier and licence are INDEPENDENT axes.** Every source now declares a *redistribution
   mode*: redistribute / serve-with-attribution / consult-and-cite. §4's table records tier only; the
   mode lives in `LICENSING.md` and `sources/INTEGRATING-A-LEXICON.md`.
-- **D-017 — the S2PT licence claim was withdrawn**, and the systemic fix (a source registry with
+- **D-017 — a word list's licence claim was withdrawn**, and the systemic fix (a source registry with
   graded confidence) is still unbuilt. §10 carries it as an open risk.
 - **D-018 — the pinned texts are read at RUNTIME.** `SourceRef.verse_text` quotes the நூற்பா and the
   web app displays it with Project Madurai attribution. Until this landed, `data/classical/` was only
@@ -203,11 +203,11 @@ current when it is a plan. Full rationale in `DECISIONS.md`.
 - **Grammar concept map** (`thamizh-mcp/data/grammar/concept_map.json`) — every concept the decoder
   relies on, tied to the நூற்பா that *states* it, with anything merely *inferred* marked as such and
   awaiting ruling. Built because recall had already been mistaken for citation once.
-- **D-032 — S2PT is retired and replaced by the Pavanar–Neelambikai தனித்தமிழ் lexicon.** The
+- **D-032 — native equivalents come from the Pavanar–Neelambikai தனித்தமிழ் lexicon.** The
   selected source is the two-edition archive.org set (Pavanar's words compiled by வள்ளுவர் வள்ளலார்
   வட்டம்; T. Neelambikai Ammaiyar's 1938 வடசொல் abridgement, not by Pavanar), both CC0 1.0 in item
-  metadata. The §4/§6 rows above record the 2026-08 as-built state and still show S2PT; D-032 is the
-  selected replacement, with the code pin pending. Details: `DECISIONS.md` D-032 and
+  metadata. Built in code PR #40; the §4 rows above were updated with it.
+  Details: `DECISIONS.md` D-032, D-034 and
   `sources/lexicon/pavanar-neelambikai/README.md`.
 - **D-033 — full Neelambikai work staged, not alpha.** The full parent work
   (`acc.-no.-9548-vadasol-tamil-agarathi-1952`, PDM 1.0) is accepted for later primary promotion but

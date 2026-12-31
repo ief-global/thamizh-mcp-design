@@ -1273,7 +1273,7 @@ in the implementation PR. This design entry does not silently relabel them.
 two-edition gold lexicon replaces it for `native_equivalent` and borrowed-word evidence; native
 equivalents return to the alpha. Per-sense `tamil_alternatives` from Wiktionary remain out of alpha.
 
-*Status: active; extended by D-033 (full Neelambikai work accepted for future primary promotion;
+*Status: active; built in code PR #40, see D-034; page-check rule made precise by D-036; extended by D-033 (full Neelambikai work accepted for future primary promotion;
 PDM 1.0 accepted; its OCR is not yet usable as gold; the 1938 abridgement remains permanent
 secondary).* *Links: D-008 (S2PT "keep" part superseded), D-017 (registry principle stands;
 S2PT-gap part superseded), D-031 (Pavanar grammar role unchanged); [source
@@ -1326,3 +1326,136 @@ pending; the full-work transcription is a separate later task.
 *Status: active — full work accepted for later primary; promotion blocked on a verified transcription;
 no alpha change.* *Links: D-032; [source record](sources/lexicon/pavanar-neelambikai/README.md).*
 
+---
+
+## D-034 · 2026-12-30 · Alpha contract accepted; D-032 A/B pinned; a review request for every PR
+
+**Trigger.** Claude Code built the alpha in code PR #40. Saran answered its open questions the same day.
+
+**Rulings (Saran).**
+
+1. **The alpha product contract v0.1 is accepted.**
+2. **The developer may update this repo.** Anything here that has to match the contract or the tool may be
+   aligned by the developer. The limit is the contract itself: the developer honours it, may question it
+   and ask for a reason, and never silently updates, denies or deletes any part of it.
+3. **A review request for every PR that needs sign-off.** The developer writes a short prompt for the
+   critic, specific to that PR (`docs/critique/README.md`, "Review requests").
+
+**D-032 as built.** Artifacts A (514 entries) and B (2,729) are pinned by sha256 with a hand-read leaf
+map, a builder with `--verify`, one registry entry and one adapter. The retired lists are gone from every
+code path. Choices the entry left open:
+
+- **No OCR.** Both PDFs are typeset files, so the text is decoded from the glyphs each page draws.
+  All 158 lines where that differed from the archive's OCR were read on the page image. Lines where the two
+  agree were not each re-read. Whether that meets "read against the page" is for the critic to judge.
+- **A listing gives `unknown`, not native, confidence 0.5,** and no source language. If the entry covers one
+  sense only (`ஆடி (மாதம்)`), nativeness stays undecided.
+- **An etymology outranks a listing.** If they disagree, the answer shows both.
+- **The English-loanword artifact** used the retired lists to exclude Sanskrit words. It now uses B plus a
+  hand list of 8 words. Its 765 entries did not change.
+
+**Measured effect.** Origin on the 108-word sweep: 84 → 75 correct, 20 → 29 unknown, 2 → 2 wrong. Offline:
+69 → 58, 29 → 44, 8 → 4. Details: `CODE-STATUS.md`.
+
+**What was not rewritten.** Older entries in this log, dated records and the critic's documents still
+name S2PT, because they record what was true then.
+
+*Status: active; PR #40 is signed off with follow-ups and waits for Saran's merge. D-035 supersedes the
+review-request-file mechanics; reviews now live on the PR.* *Links: D-032, D-033,
+[contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md).*
+
+---
+
+## D-035 · 2026-12-30 · Reviews move to GitHub PR threads; request files retired
+
+**Trigger.** Saran accepted the critic's proposal to move implementation review out of the design repo
+and into the PR under review. He created and installed the org-level `dsh-critic` GitHub App as the
+dedicated critic identity, approved the four-label state system, and deferred scheduled PR watching;
+review starts remain manual for now.
+
+**Rulings (Saran).**
+
+1. **Implementation reviews are GitHub reviews on the PR under review.** No per-review markdown is
+   committed to this repo. Review requests go in the PR description or first comment, not in
+   `docs/critique/requests/`.
+2. **The critic comments from a dedicated GitHub identity.** `dsh-critic` (org-level GitHub App, app ID
+   6476293, installed on the four Thamizh-MCP-family repos) posts the review. The critic does not
+   approve or merge; Saran is the human approver and merger. Saran's public identity is
+   `ssaravanan3`; `ief-admin` and `asaravanan75-eng` are not used for reviewer comments.
+3. **Labels carry state.** `critic:ready` (developer requests review), `critic:blocked` (blocking
+   findings), `critic:signed-off` (critic sign-off; Saran may approve or merge), `dev:fixed`
+   (developer addressed findings; ready for re-review). The labels exist in both repos.
+4. **Manual trigger for now.** No scheduled DSH review and no PR watcher is set up. DSH's native
+   GitHub webhook overlay remains an experimental option, not adopted.
+5. **The review standard is unchanged.** Verdict, reviewed SHA, findings by level with evidence,
+   answers to the questions. Durable design changes still go to `DECISIONS.md`; review transcripts
+   stay on GitHub.
+6. **Superseded mechanics.** D-034's review-request-file step is superseded for future reviews; the
+   rest of D-034 stands. The code repo's `CLAUDE.md` review-request paragraph added in PR #40 is
+   superseded and should be replaced by the developer after that PR merges (docs only; no change to
+   the reviewed code head). The first review (code PR #40 at `914378d`) was migrated to a GitHub
+   review on that PR, and the old request/review files were removed from design PR #26.
+
+*Status: active; manual review trigger; scheduled PR watch deferred.* *Links: D-034, D-032,
+[contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md),
+[code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40).*
+
+---
+
+## D-036 · 2026-12-31 · What "read against the page" means; two eval keys re-grounded
+
+**Trigger.** The critic's review of code PR #40 answered two questions that belong in this repo (Q1 and
+Q5). Saran asked for them as a PR; merging it is his acceptance.
+
+**1. The page check for a typeset PDF.** D-032 says any entry used as gold "must be read against the page".
+Read literally, only reading every entry meets that. For a **typeset** PDF, decoding the glyphs that the
+page draws is accepted instead, when all of these hold:
+
+- a reviewer has read every glyph in the decoding table from its drawn outline, and an unknown glyph stops
+  the build;
+- the first and last headword of every leaf are checked at each build;
+- the comparison with the archive's OCR is committed and can be rebuilt;
+- reviewers have read on the page image, between them, **every** repaired, withheld and differing entry,
+  plus a sample of about 10% of the leaves.
+
+**Reviewers are AI agents for now (Saran, 2026-12-31).** The project has no more people to add, so the
+developer (Claude Code) and the critic (DSH) do this work. Records name which agent read what, and never
+imply that a human or a Tamil scholar did. A human reading can be added later; the rule does not wait
+for one.
+
+This does not cover scans. Raw OCR is still never gold, and the full Neelambikai work (C, D-033) still
+needs a page-verified transcription.
+
+A and B meet the rule, with no mismatch found. Claude Code read the glyph tables, the 158 differing lines
+and the 24 repaired or withheld entries. The DSH critic read the sample, 8 of 74 leaves. Neither read both
+sets, and no human has read these pages. Details:
+[source record](sources/lexicon/pavanar-neelambikai/README.md).
+
+**2. Eval keys.** Both were verified against the retired lists. They now follow the pinned lexicon:
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| TE-0013, ஜன்னல் | சாளரம் | பலகணி | A, leaf 28 (also B, leaf 22, under சன்னல்) |
+| TE-0016, அகராதி | அகரமுதலி, அகரவரிசை, அகரநிரல் | அகரவரிசை | B, leaf 2 |
+
+The old answers may be perfectly good Tamil; they have no pinned source today. Results from before this
+change are not comparable on these two items, and the old reports are not edited.
+
+**Ruling: both items are quarantined** (raised by the developer, ruled by the critic in the PR #27 review).
+The key now accepts only the word our own server returns, so a model could be marked wrong for good Tamil
+and the measured lift would be inflated. The tool's output must not define language truth. So:
+
+- TE-0013 and TE-0016 are left out of every published lift figure until an independent source settles
+  which answers are acceptable. TVA or the Madras Lexicon can do this without a new human reviewer.
+- They stay as checks that the server returns what its pinned source says.
+- The fixtures carry a `quarantined` field, and `run_ab.py --score` leaves such items out.
+- The tool goes on returning only A and B.
+
+**3. Coverage claim dropped.** The interview record predicted better equivalent coverage than S2PT. On the
+108-word sweep it fell from 23 words to 18. A and B together have 1,759
+different headwords. The lexicon is kept for its citations, not its breadth, and the alpha is not to be
+described as broad equivalent coverage.
+
+*Status: active on merge.* *Links: D-032, D-033, D-035,
+[review of code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40#pullrequestreview-6569707769),
+[review of design PR #27](https://github.com/ief-global/thamizh-mcp-design/pull/27#pullrequestreview-6570013821).*

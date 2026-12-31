@@ -39,7 +39,7 @@ Recorded in our own tests, asked in Tamil, no tool attached:
 | Question | AI's unaided answer | Correct |
 |---|---|---|
 | Split மரத்தில் into பகுபத உறுப்பு | மரம் + **த்து** + இல் | மரம் + **அத்து** + இல் |
-| Pure-Tamil word for ஜன்னல்? | **"வளி மறை"**, **"வாதில்"** | **சாளரம்** |
+| Pure-Tamil word for ஜன்னல்? | **"வளி மறை"**, **"வாதில்"** | **பலகணி** (lexicon A, leaf 28) |
 
 Speaker note: The second row is the killer — those are **invented words**. Not a wrong answer from a
 list of real options; fabricated Tamil, delivered fluently. That is the failure mode this project exists
@@ -96,11 +96,9 @@ Note the suppletive stem: the surface is வரு-, the root is **வா**. The
 
 **C. Pure-Tamil equivalents — அகராதி**
 ```
-அகரவரிசை   [attested in: viruba, tamilmandram]
-அகரநிரல்   [attested in: tamilmandram]
-அகரமுதலி   [attested in: tamilmandram]
+அகரவரிசை   [Neelambikai Ammaiyar, வடசொல் தமிழ் அகர வரிசைச் சுருக்கம், 1938; artifact B, leaf 2]
 ```
-Every candidate names the glossary that attests it. Nothing coined by the machine.
+Every candidate names the book and page that attests it. Nothing coined by the machine.
 
 **D. Origin by orthography — ரயில் / ஜோதி**
 ```
@@ -111,9 +109,9 @@ Every candidate names the glossary that attests it. Nothing coined by the machin
 
 **E. The honest gap — புத்தகம்**
 ```
-origin: unknown — "attested as a borrowed word, but no orthographic marker distinguishes
-                  வடசொல் from loanword — source language undetermined"
-equivalents: நூல் · சுவடி நூல்   (attested)
+origin: unknown — "treated as a borrowed word by Pavanar–Neelambikai தனித்தமிழ் lexicon …
+                  it does not say which language the word came from"
+equivalents: சுவடி · நூல்   (artifact B, leaf 37)
 ```
 
 Speaker note on E: **Land this one deliberately.** Everyone in the room knows புத்தகம் is from Sanskrit
@@ -127,7 +125,8 @@ ground, not what it can guess. Invite them to help close exactly this gap.
 - **ThamizhiMorph FST** (Sarveswaran, Dias & Butt 2021; Univ. of Moratuwa) — rule-based morphological
   analyser, version-pinned. We **wrap** it; we did not rebuild it.
 - **Tholkappiyam / Nannūl rules** — hand-encoded once, in code, tested. Never re-derived by an AI.
-- **Indic-To-Pure-Tamil** — 2,063 attested borrowed→pure-Tamil mappings.
+- **Pavanar–Neelambikai lexicon** — 3,242 usable entries from two published தனித்தமிழ் word lists, each answer cited
+  to its work and page.
 - **Tamil Wiktionary** — consulted live for meanings, cached with provenance.
 - **Our curated verb paradigms** — hand-verified table filling gaps in the FST's lexicon.
 
@@ -185,10 +184,9 @@ github.com/ief-global/thamizh-mcp
 
 ## ⚠️ Accuracy guardrails — do NOT put these in the deck
 
-1. **Do not use ஜன்னல் as an origin example.** The tool classifies it **வடசொல்** because of the Grantha
-   ஜ, but ஜன்னல் is a **Portuguese** loan (*janela*). The tool does record "a non-Sanskrit loan
-   transliterated with Grantha letters" as an alternative, but the headline class is wrong and a scholar
-   will catch it instantly. Its *equivalent* (ஜன்னல் → சாளரம்) is correct and safe to show.
+1. **Do not use ஜன்னல் as an origin example.** It is a **Portuguese** loan (*janela*), but offline the tool only
+   says it is borrowed, from an unknown language. Its *equivalent* (ஜன்னல் → பலகணி, lexicon A, leaf 28) is cited and
+   safe to show. If someone offers சாளரம், agree that it may be good Tamil: our pinned books just don't list it.
 2. **Don't claim we beat frontier models.** On *basic* morphology a strong model already scores ~97% in
    our tests. The honest claim is: models fail on **harder items and lexical facts** (invented
    equivalents), weaker/cheaper models fail far more, and only our answers are **citable and reproducible**.

@@ -1,6 +1,6 @@
 # Product Contract — Thamizh MCP alpha API (v0.1)
 
-**Status:** draft for Saran's acceptance · 2026-12-29 (revised for D-032/D-033)
+**Status:** accepted by Saran 2026-12-30 (D-034) · drafted 2026-12-29 (revised for D-032/D-033)
 **Normative for:** the alpha implementation (Claude Code)
 **Rationale:** [Design interview and critic review](../critique/2026-12-29-design-interview.md)
 **Source decisions:** [D-032](../../DECISIONS.md) — S2PT retired; active A/B gold lexicon selected;
@@ -60,7 +60,7 @@ A token-gated REST API on a self-hosted VM, over the existing engine.
 
 - Validation, auth, rate limits, timeouts, error envelope, health check and no-logging are tested.
 - Both active D-032 editions are pinned with hashes and a manual leaf map; the derived lexicon is
-  checked against the page images; no raw OCR is promoted as gold.
+  checked against the page images (method: D-036); no raw OCR is promoted as gold.
 - S2PT is gone from every service path; native equivalents come only from the pinned gold lexicon with
   artefact + leaf/page and correct attribution.
 - API docs, attribution, data policy and a self-hosted deployment runbook are included; no secrets in
@@ -74,4 +74,4 @@ Language coverage, extra sources and benchmark scores are not alpha success crit
 
 ## Open questions
 
-1. Saran to accept this contract.
+1. ~~Saran to accept this contract.~~ Accepted 2026-12-30.

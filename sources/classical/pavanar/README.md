@@ -30,5 +30,5 @@ Other volumes of the களஞ்சியம் series in the same collection t
 **Not this folder:** the D-032 equivalent lexicon (Pavanar's words compiled by வள்ளுவர் வள்ளலார்
 வட்டம், plus T. Neelambikai Ammaiyar's 1938 வடசொல் abridgement) is a separate source under
 [`../../lexicon/pavanar-neelambikai/`](../../lexicon/pavanar-neelambikai/README.md). That active set
-is CC0 1.0 and selected as the S2PT replacement. Ammaiyar's full work is accepted for later primary
+is CC0 1.0 and the source of native equivalents. Ammaiyar's full work is accepted for later primary
 under D-033 but is not in alpha. Neither is part of these CC BY-SA grammar scans.
