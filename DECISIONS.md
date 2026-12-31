@@ -1273,7 +1273,7 @@ in the implementation PR. This design entry does not silently relabel them.
 two-edition gold lexicon replaces it for `native_equivalent` and borrowed-word evidence; native
 equivalents return to the alpha. Per-sense `tamil_alternatives` from Wiktionary remain out of alpha.
 
-*Status: active; built in code PR #40, see D-034; extended by D-033 (full Neelambikai work accepted for future primary promotion;
+*Status: active; built in code PR #40, see D-034; page-check rule made precise by D-036; extended by D-033 (full Neelambikai work accepted for future primary promotion;
 PDM 1.0 accepted; its OCR is not yet usable as gold; the 1938 abridgement remains permanent
 secondary).* *Links: D-008 (S2PT "keep" part superseded), D-017 (registry principle stands;
 S2PT-gap part superseded), D-031 (Pavanar grammar role unchanged); [source
@@ -1399,3 +1399,50 @@ review starts remain manual for now.
 *Status: active; manual review trigger; scheduled PR watch deferred.* *Links: D-034, D-032,
 [contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md),
 [code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40).*
+
+---
+
+## D-036 · 2026-12-31 · What "read against the page" means; two eval keys re-grounded
+
+**Trigger.** The critic's review of code PR #40 answered two questions that belong in this repo (Q1 and
+Q5). Saran asked for them as a PR; merging it is his acceptance.
+
+**1. The page check for a typeset PDF.** D-032 says any entry used as gold "must be read against the page".
+Read literally, only reading every entry meets that. For a **typeset** PDF, decoding the glyphs that the
+page draws is accepted instead, when all of these hold:
+
+- every glyph in the decoding table was read by eye, and an unknown glyph stops the build;
+- the first and last headword of every leaf are checked at each build;
+- the comparison with the archive's OCR is committed and can be rebuilt;
+- a person has read on the page image **every** repaired, withheld and differing entry, plus a sample of
+  about 10% of the leaves.
+
+This does not cover scans. Raw OCR is still never gold, and the full Neelambikai work (C, D-033) still
+needs a page-verified transcription.
+
+A and B meet the rule: 158 differing lines, 24 repaired or withheld entries and 8 of 74 leaves were read,
+with no mismatch. Who read what is in the
+[source record](sources/lexicon/pavanar-neelambikai/README.md).
+
+**2. Eval keys.** Both were verified against the retired lists. They now follow the pinned lexicon:
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| TE-0013, ஜன்னல் | சாளரம் | பலகணி | A, leaf 28 (also B, leaf 22, under சன்னல்) |
+| TE-0016, அகராதி | அகரமுதலி, அகரவரிசை, அகரநிரல் | அகரவரிசை | B, leaf 2 |
+
+The old answers may be perfectly good Tamil; they have no pinned source today. Results from before this
+change are not comparable on these two items, and the old reports are not edited.
+
+**Open risk, for the critic (developer).** The key now accepts only the word that our own server returns.
+A model that answers சாளரம் without the tool is marked wrong, though the word may be right, and the same
+model with the tool is marked right. That would inflate the measured lift. Proposal: leave both items out
+of any published lift figure until an independent source (TVA, the Madras Lexicon or a scholar) settles
+which answers are acceptable.
+
+**3. Coverage claim dropped.** The interview record predicted better equivalent coverage than S2PT. On the
+108-word sweep it fell from 23 words to 18. The lexicon is kept for its citations, not its breadth, and the
+alpha is not to be described as broad equivalent coverage.
+
+*Status: active on merge; the open risk waits for the critic.* *Links: D-032, D-033, D-035,
+[review of code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40#pullrequestreview-6569707769).*

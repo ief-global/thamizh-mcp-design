@@ -63,7 +63,7 @@
 
 ## 9. Evaluation plan (Phase 4)
 - Fixture words: மரம் (native simple) · மரத்தில் (inflected, sandhi) · புத்தகம் (வடசொல் → நூல்) ·
-  கம்ப்யூட்டர் (English → கணினி) · ஜன்னல் (Portuguese → சாளரம்) · [a loan with NO attested equivalent] ·
+  கம்ப்யூட்டர் (English → கணினி) · ஜன்னல் (Portuguese → பலகணி) · [a loan with NO attested equivalent] ·
   [one disputed-origin word].
 - Hand-verify expected origin/root/meaning/formation/grammar/native-equivalent with sources + authority.
 - Also test: a word missing from anchors triggers an evolving pull (cached, provenance-tagged); a word

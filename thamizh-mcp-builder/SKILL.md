@@ -17,7 +17,7 @@ return a **grounded, authentic** analysis covering five things the user cares ab
 3. **Formation** — how the surface word is built up from its parts (பகுபத உறுப்பிலக்கணம், புணர்ச்சி/sandhi).
 4. **Grammar** — the grammatical category and features behind the word (சொல் வகை, வேற்றுமை, etc.).
 5. **Native equivalent** — if the word is *not* native, suggest the attested native Tamil equivalent(s)
-   (e.g. கம்ப்யூட்டர் → கணினி, புத்தகம் → நூல், ஜன்னல் → சாளரம்). Applies to all borrowings — வடசொல்
+   (e.g. கம்ப்யூட்டர் → கணினி, புத்தகம் → நூல், ஜன்னல் → பலகணி). Applies to all borrowings — வடசொல்
    (Sanskrit), திரிசொல்/திசைச்சொல், and modern loans from English, Urdu/Persian, Portuguese, Marathi, etc.
 
 "Grounded and authentic" is the whole point. The value of this server over a plain LLM is that every claim
@@ -177,7 +177,7 @@ Goal: prove an LLM using the server gives authentic answers. Use `mcp-builder`'s
 eval set from real words chosen to exercise each concern: a clearly native word (e.g. மரம்), an inflected
 form needing sandhi-aware splitting (e.g. மரத்தில்), a Sanskrit loanword with an attested equivalent
 (புத்தகம் → நூல்), an English loanword with an attested equivalent (கம்ப்யூட்டர் → கணினி), a loanword from a
-thinner-coverage language (e.g. Portuguese ஜன்னல் → சாளரம்), and a borrowing with **no** attested native
+thinner-coverage language (e.g. Portuguese ஜன்னல் → பலகணி), and a borrowing with **no** attested native
 equivalent (to test the honest gap). For each, hand-verify the expected origin, root, meaning, formation,
 grammar, and equivalent against the sources before locking the answer. Also test the **honesty + enrichment**
 behaviours directly: a word missing from the anchors should trigger an evolving-source pull (cached,
