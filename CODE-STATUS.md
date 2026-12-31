@@ -2,8 +2,9 @@
 
 > Read-across from the **code side** so the design side can see the real state of the server without
 > reading the repo. Mirror of the code repo's `CLAUDE.md` "Current state" — if the two disagree, the
-> code repo wins and this needs updating. Last updated **2026-12-30**, for code PR #40 (open, waiting for the
-> critic's sign-off). Until it merges, `main` and `develop` still have the old lists and 442 tests.
+> code repo wins and this needs updating. Last updated **2026-12-30**, for code PR #40 (open; critic
+> signed off with follow-ups on 2026-12-30; waits for Saran's merge). Until it merges, `main` and
+> `develop` still have the old lists and 442 tests.
 > Code: `github.com/ief-global/thamizh-mcp` (`main`). **500 tests pass** (the FST tests skip without live foma). CI runs them on every PR; `ci-ok` is the required check on `main`.
 
 ## Shape

@@ -1360,5 +1360,42 @@ code path. Choices the entry left open:
 **What was not rewritten.** Older entries in this log, dated records and the critic's documents still
 name S2PT, because they record what was true then.
 
-*Status: active; PR #40 is not merged and waits for the critic's sign-off.* *Links: D-032, D-033,
+*Status: active; PR #40 is signed off with follow-ups and waits for Saran's merge. D-035 supersedes the
+review-request-file mechanics; reviews now live on the PR.* *Links: D-032, D-033,
 [contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md).*
+
+---
+
+## D-035 · 2026-12-30 · Reviews move to GitHub PR threads; request files retired
+
+**Trigger.** Saran accepted the critic's proposal to move implementation review out of the design repo
+and into the PR under review. He created and installed the org-level `dsh-critic` GitHub App as the
+dedicated critic identity, approved the four-label state system, and deferred scheduled PR watching;
+review starts remain manual for now.
+
+**Rulings (Saran).**
+
+1. **Implementation reviews are GitHub reviews on the PR under review.** No per-review markdown is
+   committed to this repo. Review requests go in the PR description or first comment, not in
+   `docs/critique/requests/`.
+2. **The critic comments from a dedicated GitHub identity.** `dsh-critic` (org-level GitHub App, app ID
+   6476293, installed on the four Thamizh-MCP-family repos) posts the review. The critic does not
+   approve or merge; Saran is the human approver and merger. Saran's public identity is
+   `ssaravanan3`; `ief-admin` and `asaravanan75-eng` are not used for reviewer comments.
+3. **Labels carry state.** `critic:ready` (developer requests review), `critic:blocked` (blocking
+   findings), `critic:signed-off` (critic sign-off; Saran may approve or merge), `dev:fixed`
+   (developer addressed findings; ready for re-review). The labels exist in both repos.
+4. **Manual trigger for now.** No scheduled DSH review and no PR watcher is set up. DSH's native
+   GitHub webhook overlay remains an experimental option, not adopted.
+5. **The review standard is unchanged.** Verdict, reviewed SHA, findings by level with evidence,
+   answers to the questions. Durable design changes still go to `DECISIONS.md`; review transcripts
+   stay on GitHub.
+6. **Superseded mechanics.** D-034's review-request-file step is superseded for future reviews; the
+   rest of D-034 stands. The code repo's `CLAUDE.md` review-request paragraph added in PR #40 is
+   superseded and should be replaced by the developer after that PR merges (docs only; no change to
+   the reviewed code head). The first review (code PR #40 at `914378d`) was migrated to a GitHub
+   review on that PR, and the old request/review files were removed from design PR #26.
+
+*Status: active; manual review trigger; scheduled PR watch deferred.* *Links: D-034, D-032,
+[contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md),
+[code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40).*

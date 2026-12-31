@@ -88,7 +88,7 @@ uploads. The licence declarations are what the archive.org item metadata says.
 
 ## What D-032 required of the implementation
 
-All five points are built in code PR #40 and wait for the critic's review. The implementation must:
+All five points are built in code PR #40; the critic signed off with follow-ups on 2026-12-30. The implementation must:
 
 1. remove the earlier community lists from the active source set and every path, including the origin
    signal;

@@ -39,8 +39,7 @@ open questions at the end. Add a row to the right table below in the same PR.
 | Document | What it is |
 |---|---|
 | [`product/PRODUCT-CONTRACT.md`](product/PRODUCT-CONTRACT.md) | One-page, normative contract for the alpha REST API research preview. Claude Code implements against it |
-| [`critique/README.md`](critique/README.md) | Critic/developer working loop: roles, review protocol and evidence standard |
-| [`critique/requests/`](critique/requests/) | One short review request per PR that needs the critic's sign-off, written by the developer |
+| [`critique/README.md`](critique/README.md) | Critic/developer working loop: roles, PR-native review protocol, labels and evidence standard (D-035) |
 | [`critique/2026-12-29-design-interview.md`](critique/2026-12-29-design-interview.md) | The design Q&A that led to the contract, the critic's analysis, and the revised principle hierarchy |
 
 ## Roadmaps and plans

@@ -9,13 +9,13 @@
 > index, then your stream's file. Update your stream's file in the same PR as the change it describes.
 > These repos are public, so nothing private goes in any of these files.
 
-**Last updated:** 2026-12-30 (contract accepted; alpha API and lexicon in code PR #40)
+**Last updated:** 2026-12-30 (critic review on code PR #40; PR-native review workflow D-035)
 
 ## Work streams
 
 | Stream | File | Status | Plans | Repos |
 |---|---|---|---|---|
-| Server and grammar | [`state/thamizh-mcp.md`](state/thamizh-mcp.md) | 🔄 9 tools and the alpha API, 500 tests, last decision D-034 (2026-12-30). Code PR #40 waits for the critic's sign-off; ruling (b) waits on Saran. No release yet | `DESIGN.md`, `Thamizh-MCP-blueprint.md`, `DECISIONS.md`, `docs/product/PRODUCT-CONTRACT.md`, `sources/lexicon/pavanar-neelambikai/README.md`, roadmaps | `thamizh-mcp`, `thamizh-mcp-design` |
+| Server and grammar | [`state/thamizh-mcp.md`](state/thamizh-mcp.md) | 🔄 9 tools and the alpha API, 500 tests, last decision D-035 (2026-12-30). Code PR #40 signed off with follow-ups; review is on the PR; ruling (b) waits on Saran. No release yet | `DESIGN.md`, `Thamizh-MCP-blueprint.md`, `DECISIONS.md`, `docs/product/PRODUCT-CONTRACT.md`, `sources/lexicon/pavanar-neelambikai/README.md`, roadmaps | `thamizh-mcp`, `thamizh-mcp-design` |
 | thamizh-ai.org site | [`state/thamizh-ai.md`](state/thamizh-ai.md) | ✅ Built and deployed from `main`. A PR with the new source and the 2026-12-30 numbers waits for code PR #40 | `WEBSITE-PLAN.md` | `thamizh-ai` |
 | IEF website | [`state/ief-web.md`](state/ief-web.md) | ✅ Live. One change on `develop` not promoted since 2026-08-25 | `ief-web/docs/` | `ief-web` |
 | Knowledge base | [`state/thamizh-ai-wiki.md`](state/thamizh-ai-wiki.md) | ⬜ One commit (2026-07-20), not updated since; some counts are out of date | Its own `README.md` | `thamizh-ai-wiki` |
