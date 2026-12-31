@@ -2,18 +2,20 @@
 
 > Read-across from the **code side** so the design side can see the real state of the server without
 > reading the repo. Mirror of the code repo's `CLAUDE.md` "Current state" — if the two disagree, the
-> code repo wins and this needs updating. Last updated **2026-11-24**.
-> Code: `github.com/ief-global/thamizh-mcp` (`main`). **442 tests pass** (the FST tests skip without live foma). CI runs them on every PR; `ci-ok` is the required check on `main`.
+> code repo wins and this needs updating. Last updated **2026-12-30**, for code PR #40 (open; critic
+> signed off with follow-ups on 2026-12-30; waits for Saran's merge). Until it merges, `main` and
+> `develop` still have the old lists and 442 tests.
+> Code: `github.com/ief-global/thamizh-mcp` (`main`). **500 tests pass** (the FST tests skip without live foma). CI runs them on every PR; `ci-ok` is the required check on `main`.
 
 ## Shape
 
-Nine MCP tools + web/REST + CLI over **one engine** (blueprint §8 — the web head needed zero engine
+Nine MCP tools + web/REST + a token-gated alpha REST API + CLI over **one engine** (blueprint §8 — the web head needed zero engine
 changes, which validated that design).
 
 | Layer | What |
 |---|---|
-| Anchors | ThamizhiMorph FST (foma) · curated verb paradigms · pinned Tholkappiyam + Nannūl, **read at RUNTIME so claims QUOTE their நூற்பா** (D-018) · cited grammar rule tables |
-| Evolving | ta.wiktionary (meanings) · **en.wiktionary (etymology → source language)** · **S2PT** (native equivalents — renamed from "I2PT"; licence UNSTATED, D-017) |
+| Anchors | ThamizhiMorph FST (foma) · curated verb paradigms · pinned Tholkappiyam + Nannūl, **read at RUNTIME so claims QUOTE their நூற்பா** (D-018) · cited grammar rule tables · **Pavanar–Neelambikai lexicon** (native equivalents and borrowed-word evidence, cited by artifact and leaf; D-032) |
+| Evolving | ta.wiktionary (meanings) · **en.wiktionary (etymology → source language)** |
 | Store | zero-config SQLite, per-claim provenance + `transactions` gold log |
 | Registry | **`data/sources.json` (D-017)** — every source's evidential GRADE (A–D) and legal REDISTRIBUTION MODE as independent axes; the grade is stamped on every `SourceRef` and shown in the app |
 
@@ -23,7 +25,25 @@ changes, which validated that design).
 
 Live at **http://minnaham:8080** (systemd, 24/7). Terminals cannot shape Tamil — use the browser.
 
-## Measured quality — 108-word everyday sweep (re-measured 2026-11-24)
+## Measured quality — 108-word everyday sweep (re-measured 2026-12-30)
+
+**Effect of the D-032 lexicon swap.** Both columns were measured on 2026-12-30 with the same recorded
+en.wiktionary etymologies, so the code is the only difference.
+
+| | Before the swap | **After the swap** | Before, offline | **After, offline** (alpha default) |
+|---|---|---|---|---|
+| **Origin** correct | 84 | **75** | 69 | **58** |
+| honest `unknown` | 20 | **29** | 29 | **44** |
+| **wrong** | 2 | **2** (காலம், பட்டன்) | 8 | **4** (காலம், காபி, பட்டன், சாவி) |
+| label disputed | 2 | 2 | 2 | 2 |
+| Sweep words with an equivalent | 23 | **18** | 23 | **18** |
+
+Formation is unchanged: 26/29 in scope, all rebuild. The fall in "correct" is the rule working: those
+words were called வடசொல் only because the retired lists held them, and D-032 says a listing must not
+name a language. They are still reported as borrowed. The "before" figure is 84 and not November's 92
+because en.wiktionary changed in between.
+
+### Earlier measurements
 
 `uv run python scripts/quality_sweep.py` in the code repo. This is the only honest read on quality;
 the expected labels inside it are **assessments, not authority**, and need Saran's eye.

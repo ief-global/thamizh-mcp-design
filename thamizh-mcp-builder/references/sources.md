@@ -74,8 +74,6 @@ datasets that grow — treat as evolving and refresh periodically.
 
 - **Tamil loan-words classification dataset (Kaggle, "muthua")** — labelled English↔Tamil loanword data;
   base for detecting English borrowings.
-- **S2PT — retired (D-032).** The former community Sanskrit→Tamil lists are stale and are no longer a
-  source; do not add or use S2PT. The selected anchor replacement is in §6.
 - **Tamil Glossary Dataset** (`osf.io/ngt6v`) — glossary data for origin/meaning cross-checks.
 - **Indo-Aryan / Sanskrit loanword scholarship** — the framework + word lists. Tholkappiyam names Sanskrit
   borrowings **வடசொல்**; loanwords are **தற்சமம்** (little change) vs **தற்பவம்** (adapted to Tamil phonology).
@@ -128,14 +126,12 @@ computer). The authority here is the **கலைச்சொல் / தனி�
 Hard rule: only suggest an equivalent that one of these attests; never invent a coinage. Return ranked
 candidates with source + register (technical / literary / everyday); explicit gap when none.
 
-- **Pavanar–Neelambikai தனித்தமிழ் lexicon** *(anchor; gold replacement for S2PT, D-032, extended by
-  D-033)* — the source of record for native-equivalent candidates. One logical source. Active artifacts:
+- **Pavanar–Neelambikai தனித்தமிழ் lexicon** *(anchor; D-032, extended by D-033)* — the source of record for native-equivalent candidates. One logical source. Active artifacts:
   Pavanar's words compiled by வள்ளுவர் வள்ளலார் வட்டம் (`20200702_20200702_0523`), and T. Neelambikai
   Ammaiyar's 1938 வடசொல் abridgement (`vvv_20200701_20200701_2034`), both CC0; neither is a Pavanar
   book. The full Neelambikai work (`acc.-no.-9548-vadasol-tamil-agarathi-1952`, PDM 1.0) is accepted for
   later primary but is **not** in alpha; its OCR/`djvu.txt` is not acceptable until a page-verified
-  transcription exists. Cite artifact + leaf/page. The A/B code pin and page-verified extraction are
-  pending; see `sources/lexicon/pavanar-neelambikai/README.md`.
+  transcription exists. Cite artifact + leaf/page. A/B are pinned (D-034); see `sources/lexicon/pavanar-neelambikai/README.md`.
 - **Tamil Virtual Academy (TVA) கலைச்சொல்** *(anchor)* — academic terminology glossaries; established
   technical coinages (கணினி, தொலைபேசி, மின்னஞ்சல்…). `tamilvu.org`.
 - **Tamil Nadu Govt / Anna University கலைச்சொல் அகராதி** *(anchor)* — official scientific & administrative

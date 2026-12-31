@@ -118,9 +118,9 @@ A good v1 grounding stack, mapped to the five output concerns:
   (பகுதி, விகுதி, இடைநிலை, சாரியை, சந்தி, விகாரம்).
 - **Grammar:** ThamizhiMorph POS + case tag, explained through Tholkappiyam's rules (Nannūl fallback).
 - **Native equivalent:** triggered only when origin ≠ native. Look up attested equivalents first in
-  the pinned Pavanar–Neelambikai gold lexicon (D-032; the S2PT replacement), then official கலைச்சொல் /
+  the pinned Pavanar–Neelambikai gold lexicon (D-032), then official கலைச்சொல் /
   Tamil Virtual Academy terminology, Tamil Wiktionary, and other தனித்தமிழ் lists — return ranked
-  candidates with source + register; explicit gap when none. S2PT is retired; do not use it.
+  candidates with source + register; explicit gap when none.
 
 ---
 

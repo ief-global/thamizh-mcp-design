@@ -120,8 +120,8 @@ implementation (does less, truthfully) rather than a principle violation.
 ### 3.2 Known divergences the design side must keep in view 🟡
 
 1. **`classify_origin` is a rule-based subset** of the D-002 design. It uses Grantha-character detection,
-   Tholkappiyam முதல்/இறுதி எழுத்து phonotactics, FST native-parse, and S2PT attestation (now retired;
-   D-032) — but **not** the
+   Tholkappiyam முதல்/இறுதி எழுத்து phonotactics, FST native-parse, and a listing in the Pavanar–Neelambikai lexicon
+   (evidence of borrowing, never of a language; D-032) — but **not** the
    Thamizhi Word Validator and **not** a loanword dataset (neither is vendored yet). Consequence:
    borrowings that carry no orthographic marker return an honest `unknown` — புத்தகம் (Sanskrit but written
    in pure Tamil script) is the canonical example. Fixing this is roadmap item **N5**.
@@ -171,13 +171,11 @@ Sources sit in one of two tiers, because they are maintained completely differen
 ### 4.1 Locked and pinned ✅
 
 - **ThamizhiMorph FSTs** @ commit `adbacced` — morphological analysis and lemma. Anchor.
-- **S2PT — retired (D-032, 2026-12-29).** The old community Sanskrit→Tamil lists (formerly I2PT) are
-  stale and are no longer a source; do not use them. The selected replacement is in §4.1a.
 - **Tamil Wiktionary** — meanings and `{{சொல்வளம்N}}` synonym templates. Evolving tier. CC BY-SA,
   cleared for public serving with attribution; the content stays CC BY-SA and is never relicensed.
 - **Curated verb paradigm table** — anchor tier, consulted only on FST miss (see §3.1).
 
-### 4.1a Selected replacement — active A/B, later C (D-032, D-033)
+### 4.1a Native equivalents — active A/B, later C (D-032, D-033)
 
 - **Pavanar–Neelambikai தனித்தமிழ் lexicon.** One logical source, three artifacts:
   - **A (active for alpha):** Pavanar's words, compiled by வள்ளுவர் வள்ளலார் வட்டம்
@@ -188,8 +186,8 @@ Sources sit in one of two tiers, because they are maintained completely differen
     (`acc.-no.-9548-vadasol-tamil-agarathi-1952`), PDM 1.0; its OCR/`djvu.txt` is not acceptable as a
     transcription. Promote it only after page-verified transcription or re-OCR.
   It is the selected gold/anchor source for native-equivalent candidates and borrowed-word evidence
-  (not grammar or meaning; membership does not identify a source language). The code pin, leaf map
-  and page-verified extraction for A/B are pending. Details:
+  (not grammar or meaning; membership does not identify a source language). A/B are pinned with
+  hashes and a leaf map in code PR #40 (D-034). Details:
   `sources/lexicon/pavanar-neelambikai/README.md`.
 
 ### 4.2 Adopted but not yet obtained 🔲
@@ -197,14 +195,14 @@ Sources sit in one of two tiers, because they are maintained completely differen
 - **Aalamaram** (D-008) — the largest public Tamil treebank, ~10k sentences with POS, NER, morphological
   parsing and dependency annotation, UD-adjusted for Tamil clitics and segmentation (WILDRE@LREC 2024;
   Sarveswaran co-author, same lineage as ThamizhiMorph and ILAKKANAM). **It is a treebank, not an
-  equivalents dataset** — the earlier "replace I2PT with Aalamaram" framing was wrong and is corrected in
+  equivalents dataset** — the earlier "replace the word lists with Aalamaram" framing was wrong and is corrected in
   the decision log. What it grounds: cross-checking FST analyses at scale, eval fixtures with real
   sentence context, phrase-level v2, and future SLM training. **Blocking pre-step:** locate the actual
   data distribution and verify its licence — not on Hugging Face, no public GitHub repo found; the paper
   PDF and its authors are the lead.
 - **Madras University Tamil Lexicon** and **TVA / government கலைச்சொல் glossaries** — offline snapshots,
   anchor tier. Terms still to be confirmed. TVA remains the planned source for modern technical
-  terminology; retiring S2PT is now D-032's job, not theirs.
+  terminology, beside the lexicon in §4.1a.
 - **Digitized Tholkappiyam + Nannūl** — Saran chose **Project Madurai** (2026-07-19) as the edition to
   pin, enabling நூற்பா-level citation. No verse numbers are to be hardcoded from memory.
 
@@ -425,10 +423,9 @@ TVA snapshot terms. Licensing itself is **settled** (D-012) — do not reintrodu
   `sources/INTEGRATING-A-LEXICON.md`.
 - **D-011 CLOSED 2026-08-02:** the Project Madurai Tholkappiyam/Nannūl editions ARE pinned. No
   longer an open task.
-- **S2PT retired (D-032); full Neelambikai work staged (D-033):** the வடசொல் word-lists are no
-  longer a source. A/B (Pavanar compilation + 1938 abridgement) are CC0 and active for alpha; C (full
+- **Equivalents source settled (D-032, D-034); full Neelambikai work staged (D-033):** A/B (Pavanar compilation + 1938 abridgement) are CC0 and active for alpha; C (full
   Neelambikai work) is PDM 1.0, accepted for later primary, and is not alpha because its OCR and
-  `_djvu.txt` are not an acceptable transcription. Pins and page verification are pending.
+  `_djvu.txt` are not an acceptable transcription. A/B are pinned in code PR #40.
 
 **Honesty debt — say it out loud until fixed.** Sandhi joins are unnamed where no confident rule
 fires (M4). Defensible, but only if we state it rather than let a user assume otherwise.

@@ -1273,7 +1273,7 @@ in the implementation PR. This design entry does not silently relabel them.
 two-edition gold lexicon replaces it for `native_equivalent` and borrowed-word evidence; native
 equivalents return to the alpha. Per-sense `tamil_alternatives` from Wiktionary remain out of alpha.
 
-*Status: active; extended by D-033 (full Neelambikai work accepted for future primary promotion;
+*Status: active; built in code PR #40, see D-034; extended by D-033 (full Neelambikai work accepted for future primary promotion;
 PDM 1.0 accepted; its OCR is not yet usable as gold; the 1938 abridgement remains permanent
 secondary).* *Links: D-008 (S2PT "keep" part superseded), D-017 (registry principle stands;
 S2PT-gap part superseded), D-031 (Pavanar grammar role unchanged); [source
@@ -1326,3 +1326,76 @@ pending; the full-work transcription is a separate later task.
 *Status: active — full work accepted for later primary; promotion blocked on a verified transcription;
 no alpha change.* *Links: D-032; [source record](sources/lexicon/pavanar-neelambikai/README.md).*
 
+---
+
+## D-034 · 2026-12-30 · Alpha contract accepted; D-032 A/B pinned; a review request for every PR
+
+**Trigger.** Claude Code built the alpha in code PR #40. Saran answered its open questions the same day.
+
+**Rulings (Saran).**
+
+1. **The alpha product contract v0.1 is accepted.**
+2. **The developer may update this repo.** Anything here that has to match the contract or the tool may be
+   aligned by the developer. The limit is the contract itself: the developer honours it, may question it
+   and ask for a reason, and never silently updates, denies or deletes any part of it.
+3. **A review request for every PR that needs sign-off.** The developer writes a short prompt for the
+   critic, specific to that PR (`docs/critique/README.md`, "Review requests").
+
+**D-032 as built.** Artifacts A (514 entries) and B (2,729) are pinned by sha256 with a hand-read leaf
+map, a builder with `--verify`, one registry entry and one adapter. The retired lists are gone from every
+code path. Choices the entry left open:
+
+- **No OCR.** Both PDFs are typeset files, so the text is decoded from the glyphs each page draws.
+  All 158 lines where that differed from the archive's OCR were read on the page image. Lines where the two
+  agree were not each re-read. Whether that meets "read against the page" is for the critic to judge.
+- **A listing gives `unknown`, not native, confidence 0.5,** and no source language. If the entry covers one
+  sense only (`ஆடி (மாதம்)`), nativeness stays undecided.
+- **An etymology outranks a listing.** If they disagree, the answer shows both.
+- **The English-loanword artifact** used the retired lists to exclude Sanskrit words. It now uses B plus a
+  hand list of 8 words. Its 765 entries did not change.
+
+**Measured effect.** Origin on the 108-word sweep: 84 → 75 correct, 20 → 29 unknown, 2 → 2 wrong. Offline:
+69 → 58, 29 → 44, 8 → 4. Details: `CODE-STATUS.md`.
+
+**What was not rewritten.** Older entries in this log, dated records and the critic's documents still
+name S2PT, because they record what was true then.
+
+*Status: active; PR #40 is signed off with follow-ups and waits for Saran's merge. D-035 supersedes the
+review-request-file mechanics; reviews now live on the PR.* *Links: D-032, D-033,
+[contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md).*
+
+---
+
+## D-035 · 2026-12-30 · Reviews move to GitHub PR threads; request files retired
+
+**Trigger.** Saran accepted the critic's proposal to move implementation review out of the design repo
+and into the PR under review. He created and installed the org-level `dsh-critic` GitHub App as the
+dedicated critic identity, approved the four-label state system, and deferred scheduled PR watching;
+review starts remain manual for now.
+
+**Rulings (Saran).**
+
+1. **Implementation reviews are GitHub reviews on the PR under review.** No per-review markdown is
+   committed to this repo. Review requests go in the PR description or first comment, not in
+   `docs/critique/requests/`.
+2. **The critic comments from a dedicated GitHub identity.** `dsh-critic` (org-level GitHub App, app ID
+   6476293, installed on the four Thamizh-MCP-family repos) posts the review. The critic does not
+   approve or merge; Saran is the human approver and merger. Saran's public identity is
+   `ssaravanan3`; `ief-admin` and `asaravanan75-eng` are not used for reviewer comments.
+3. **Labels carry state.** `critic:ready` (developer requests review), `critic:blocked` (blocking
+   findings), `critic:signed-off` (critic sign-off; Saran may approve or merge), `dev:fixed`
+   (developer addressed findings; ready for re-review). The labels exist in both repos.
+4. **Manual trigger for now.** No scheduled DSH review and no PR watcher is set up. DSH's native
+   GitHub webhook overlay remains an experimental option, not adopted.
+5. **The review standard is unchanged.** Verdict, reviewed SHA, findings by level with evidence,
+   answers to the questions. Durable design changes still go to `DECISIONS.md`; review transcripts
+   stay on GitHub.
+6. **Superseded mechanics.** D-034's review-request-file step is superseded for future reviews; the
+   rest of D-034 stands. The code repo's `CLAUDE.md` review-request paragraph added in PR #40 is
+   superseded and should be replaced by the developer after that PR merges (docs only; no change to
+   the reviewed code head). The first review (code PR #40 at `914378d`) was migrated to a GitHub
+   review on that PR, and the old request/review files were removed from design PR #26.
+
+*Status: active; manual review trigger; scheduled PR watch deferred.* *Links: D-034, D-032,
+[contract](docs/product/PRODUCT-CONTRACT.md), [critique method](docs/critique/README.md),
+[code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40).*
