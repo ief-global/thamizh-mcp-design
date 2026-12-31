@@ -153,9 +153,23 @@ def _toks(rows):
     return round(statistics.median(t)) if t else 0
 
 
+def quarantined_ids() -> set:
+    """Items whose key only our own source backs (D-036). Read from the fixtures, not the result rows, so
+    that result files made before an item was quarantined are scored without it too."""
+    folder = Path(__file__).resolve().parents[1] / "fixtures"
+    rows = (json.loads(l) for f in folder.glob("*.jsonl") for l in f.read_text("utf-8").splitlines() if l)
+    return {r["id"] for r in rows if r.get("quarantined")}
+
+
 def score(control_f: str, test_f: str):
     c = [json.loads(l) for l in Path(control_f).read_text("utf-8").splitlines() if l]
     t = [json.loads(l) for l in Path(test_f).read_text("utf-8").splitlines() if l]
+    out = quarantined_ids() & {r["id"] for r in c + t}
+    c, t = [r for r in c if r["id"] not in out], [r for r in t if r["id"] not in out]
+    if out:
+        print(f"left out, quarantined: {', '.join(sorted(out))}")
+    if not c or not t:
+        sys.exit("nothing left to score")
     print(f"{'':13} {'control':>8} {'test':>8} {'lift':>8}")
     print(f"{'OVERALL':13} {sp(c):>8} {sp(t):>8} {round(sp(t)-sp(c),2):>8}")
     for cat in sorted({r["category"] for r in c}):

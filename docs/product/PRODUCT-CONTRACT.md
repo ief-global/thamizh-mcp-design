@@ -60,7 +60,7 @@ A token-gated REST API on a self-hosted VM, over the existing engine.
 
 - Validation, auth, rate limits, timeouts, error envelope, health check and no-logging are tested.
 - Both active D-032 editions are pinned with hashes and a manual leaf map; the derived lexicon is
-  checked against the page images; no raw OCR is promoted as gold.
+  checked against the page images (method: D-036); no raw OCR is promoted as gold.
 - S2PT is gone from every service path; native equivalents come only from the pinned gold lexicon with
   artefact + leaf/page and correct attribution.
 - API docs, attribution, data policy and a self-hosted deployment runbook are included; no secrets in

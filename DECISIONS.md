@@ -1411,17 +1411,24 @@ Q5). Saran asked for them as a PR; merging it is his acceptance.
 Read literally, only reading every entry meets that. For a **typeset** PDF, decoding the glyphs that the
 page draws is accepted instead, when all of these hold:
 
-- every glyph in the decoding table was read by eye, and an unknown glyph stops the build;
+- a reviewer has read every glyph in the decoding table from its drawn outline, and an unknown glyph stops
+  the build;
 - the first and last headword of every leaf are checked at each build;
 - the comparison with the archive's OCR is committed and can be rebuilt;
-- a person has read on the page image **every** repaired, withheld and differing entry, plus a sample of
-  about 10% of the leaves.
+- reviewers have read on the page image, between them, **every** repaired, withheld and differing entry,
+  plus a sample of about 10% of the leaves.
+
+**Reviewers are AI agents for now (Saran, 2026-12-31).** The project has no more people to add, so the
+developer (Claude Code) and the critic (DSH) do this work. Records name which agent read what, and never
+imply that a human or a Tamil scholar did. A human reading can be added later; the rule does not wait
+for one.
 
 This does not cover scans. Raw OCR is still never gold, and the full Neelambikai work (C, D-033) still
 needs a page-verified transcription.
 
-A and B meet the rule: 158 differing lines, 24 repaired or withheld entries and 8 of 74 leaves were read,
-with no mismatch. Who read what is in the
+A and B meet the rule, with no mismatch found. Claude Code read the glyph tables, the 158 differing lines
+and the 24 repaired or withheld entries. The DSH critic read the sample, 8 of 74 leaves. Neither read both
+sets, and no human has read these pages. Details:
 [source record](sources/lexicon/pavanar-neelambikai/README.md).
 
 **2. Eval keys.** Both were verified against the retired lists. They now follow the pinned lexicon:
@@ -1434,15 +1441,21 @@ with no mismatch. Who read what is in the
 The old answers may be perfectly good Tamil; they have no pinned source today. Results from before this
 change are not comparable on these two items, and the old reports are not edited.
 
-**Open risk, for the critic (developer).** The key now accepts only the word that our own server returns.
-A model that answers சாளரம் without the tool is marked wrong, though the word may be right, and the same
-model with the tool is marked right. That would inflate the measured lift. Proposal: leave both items out
-of any published lift figure until an independent source (TVA, the Madras Lexicon or a scholar) settles
-which answers are acceptable.
+**Ruling: both items are quarantined** (raised by the developer, ruled by the critic in the PR #27 review).
+The key now accepts only the word our own server returns, so a model could be marked wrong for good Tamil
+and the measured lift would be inflated. The tool's output must not define language truth. So:
+
+- TE-0013 and TE-0016 are left out of every published lift figure until an independent source settles
+  which answers are acceptable. TVA or the Madras Lexicon can do this without a new human reviewer.
+- They stay as checks that the server returns what its pinned source says.
+- The fixtures carry a `quarantined` field, and `run_ab.py --score` leaves such items out.
+- The tool goes on returning only A and B.
 
 **3. Coverage claim dropped.** The interview record predicted better equivalent coverage than S2PT. On the
-108-word sweep it fell from 23 words to 18. The lexicon is kept for its citations, not its breadth, and the
-alpha is not to be described as broad equivalent coverage.
+108-word sweep it fell from 23 words to 18. A and B together have 1,759
+different headwords. The lexicon is kept for its citations, not its breadth, and the alpha is not to be
+described as broad equivalent coverage.
 
-*Status: active on merge; the open risk waits for the critic.* *Links: D-032, D-033, D-035,
-[review of code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40#pullrequestreview-6569707769).*
+*Status: active on merge.* *Links: D-032, D-033, D-035,
+[review of code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40#pullrequestreview-6569707769),
+[review of design PR #27](https://github.com/ief-global/thamizh-mcp-design/pull/27#pullrequestreview-6570013821).*

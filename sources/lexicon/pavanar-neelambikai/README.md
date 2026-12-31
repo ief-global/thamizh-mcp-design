@@ -107,12 +107,14 @@ map; until then, B is the active Neelambikai witness.
 
 - **Both PDFs are typeset files, not scans.** Their text is drawn with embedded fonts whose character
   codes are wrong, so the builder decodes the glyphs each page draws and does not use OCR at all.
-- **Page check (rule in D-036).** All read against the page image, with no mismatch:
-  - every glyph in the decoding tables, by eye;
+- **Page check (rule in D-036).** Done by two AI agents, with no mismatch. No human has read these pages.
+  Claude Code, the developer, read:
+  - every glyph in the decoding tables, from its drawn outline;
   - all 158 lines where the decoded text differs from the archive's OCR. The list is in the code repo
-    (`ocr-differences.tsv`) and `--compare-ocr` rebuilds it; the reading was done once, by the developer;
-  - all 24 repaired or withheld entries (B only), read 2026-12-31 by the developer;
-  - 8 of the 74 leaves with entries (about 11%), sampled by the critic in the PR #40 review.
+    (`ocr-differences.tsv`) and `--compare-ocr` rebuilds it; the reading was done once;
+  - all 24 repaired or withheld entries (B only), on 2026-12-31.
+
+  The DSH critic read 8 of the 74 leaves with entries (about 11%) in the PR #40 review.
 
   Lines where decoder and OCR agree were not each re-read outside that sample.
 - **Size.** A has 514 entries and B has 2,729. One B entry is withheld (ஆலோசனை, a misprint).

@@ -78,8 +78,8 @@ From `CODE-STATUS.md` "Not done" unless marked.
 2. One catalogued stem change is not applied yet (முதல் நீளல்; D-030).
 3. en.wiktionary's newer `{{ety}}` and `{{af}}` etymology templates are not parsed, which is why
    காலம் comes back wrong.
-4. **Eval keys TE-0013 and TE-0016 accept only the server's own answer** (D-036). Keep them out of any
-   published lift figure until an independent source settles which answers are acceptable.
+4. **Eval items TE-0013 and TE-0016 are quarantined** (D-036): out of every lift figure until an
+   independent source (TVA, the Madras Lexicon) settles which answers are acceptable.
 5. The code repo's build order, item 2, still quotes an older sweep ("3 wrong", "11 unknowns"); the
    current figures are 2 and 12. The session that owns the code repo should update it (seen
    2026-11-29).
