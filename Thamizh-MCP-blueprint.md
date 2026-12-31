@@ -112,7 +112,7 @@ Core engine stays a plain library (`analyze_word(word) -> WordAnalysis`) so the 
 ## 9. Evaluation plan (Phase 4)
 
 - Fixture words: மரம் (native, simple) · மரத்தில் (inflected, sandhi split) · புத்தகம் (வடசொல் → நூல்) ·
-  கம்ப்யூட்டர் (English → கணினி) · ஜன்னல் (Portuguese → சாளரம்) ·
+  கம்ப்யூட்டர் (English → கணினி) · ஜன்னல் (Portuguese → பலகணி) ·
   a loan with NO attested equivalent (candidate: ஜிலேபி or similar Urdu/Hindi food loan — hand-verify in
   Phase 4 that no கலைச்சொல்/Wiktionary equivalent exists before locking) ·
   a disputed-origin word (candidates: உலகம் (உலகு vs Skt loka) or அரசன் (அரசு vs Skt rājan) — both have real

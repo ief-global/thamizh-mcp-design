@@ -107,9 +107,16 @@ map; until then, B is the active Neelambikai witness.
 
 - **Both PDFs are typeset files, not scans.** Their text is drawn with embedded fonts whose character
   codes are wrong, so the builder decodes the glyphs each page draws and does not use OCR at all.
-- **Checks.** Every glyph in the decoding tables was read by eye. The decoded text was compared with
-  the archive's OCR; all 158 lines that differed were read on the page image and matched it. Lines
-  where the two agree were not each re-read on the image.
+- **Page check (rule in D-036).** Done by two AI agents, with no mismatch. No human has read these pages.
+  Claude Code, the developer, read:
+  - every glyph in the decoding tables, from its drawn outline;
+  - all 158 lines where the decoded text differs from the archive's OCR. The list is in the code repo
+    (`ocr-differences.tsv`) and `--compare-ocr` rebuilds it; the reading was done once;
+  - all 24 repaired or withheld entries (B only), on 2026-12-31.
+
+  The DSH critic read 8 of the 74 leaves with entries (about 11%) in the PR #40 review.
+
+  Lines where decoder and OCR agree were not each re-read outside that sample.
 - **Size.** A has 514 entries and B has 2,729. One B entry is withheld (ஆலோசனை, a misprint).
 - Leaf map, hashes and known misprints: the code repo's `data/PINS.md`.
 
@@ -117,7 +124,8 @@ map; until then, B is the active Neelambikai witness.
 
 - For A and B: record each archive id, ARK, file name and SHA-256 hash in the code repo's
   `data/PINS.md`; build with a `--verify` mode as for Tholkappiyam/Nannūl. Both have automated
-  page-number confidence 0 and OCR errors; the page image is the authority. Build a manual leaf map.
+  page-number confidence 0 and OCR errors; the page image is the authority, checked as
+  D-036 says. Build a manual leaf map.
 - For C (later): pin it separately only when its page-verified transcription exists. Do not treat its
   `_djvu.txt` or raw OCR as gold. Verify the printing/edition (1937 vs 1952) from the title page.
 - The first item is a compilation without per-entry source references. A Pavanar attribution should

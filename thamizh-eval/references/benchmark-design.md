@@ -21,6 +21,10 @@ One JSON object per question, stored in `fixtures/*.jsonl`:
 }
 ```
 
+`"quarantined": "<reason>"` is optional. It marks an item whose key only our own source backs. The item
+still runs, as a check that the server returns what its source says, but `run_ab.py --score` leaves it out
+of every score and lift figure (D-036).
+
 Question types (from the paper): QT01 fill-in-the-blanks · QT02 answer from given letters/words ·
 QT03 order words/letters · QT04 Q&A · QT05 sentence completion · QT06 rewrite with punctuation ·
 QT07 MCQ · QT08 Q&A on a paragraph · QT09 true/false. Prefer QT07/QT09/QT01 early — cheapest to

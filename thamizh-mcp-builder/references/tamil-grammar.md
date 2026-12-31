@@ -90,7 +90,7 @@ substitution grounded in the கலைச்சொல் (terminology) and த�
 | கம்ப்யூட்டர் | English | கணினி | technical (established) |
 | தொலைஃபோன் | English | தொலைபேசி | technical (established) |
 | புத்தகம் | Sanskrit (வடசொல்) | நூல் / ஏடு | literary / everyday |
-| ஜன்னல் | Portuguese (janela) | சாளரம் | everyday |
+| ஜன்னல் | Portuguese (janela) | பலகணி | register not stated (lexicon A, leaf 28) |
 | பஸ் | English | பேருந்து | everyday (established) |
 
 Rules: suggest **only attested** equivalents, each with its source; equivalents are often **one-to-many** by
