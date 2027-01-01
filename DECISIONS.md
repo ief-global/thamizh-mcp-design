@@ -1459,3 +1459,38 @@ described as broad equivalent coverage.
 *Status: active on merge.* *Links: D-032, D-033, D-035,
 [review of code PR #40](https://github.com/ief-global/thamizh-mcp/pull/40#pullrequestreview-6569707769),
 [review of design PR #27](https://github.com/ief-global/thamizh-mcp-design/pull/27#pullrequestreview-6570013821).*
+
+## D-037 · 2027-01-01 · One reviewed PR into `main`; no GPL dependencies; one container image
+
+**1. Two branches (Saran).** Sessions push to `develop`. The only PR is `develop` into `main`, and the critic
+reviews it there. Before this, each change also had its own branch and PR into `develop`, so it was
+merged twice. The direct push to `develop` was already the rule (2026-11-30); D-035's reviews had drifted
+from it. Three things keep it safe:
+
+- While a PR into `main` is in review, only its fixes go to `develop`. Anything else would join the PR and
+  change what the critic is reading.
+- It is merged with a merge commit, not a squash, so the branches stay in step.
+- What is deployed comes from `main`.
+
+The cost: one blocked change holds up everything else on `develop`. If that starts to hurt, a risky change
+can have its own branch again.
+
+**2. No GPL code in the dependencies.** open-tamil is removed from the code. Its package says MIT, but ten
+files of the module we imported carry GPL v3 notices (one is dual-licensed with MIT), and importing it
+loaded them. We used three small helpers and two letter lists, now in the code repo's `letters.py`. If we need
+more of open-tamil later, we take only files released under MIT, with their notice (Saran). A test in the
+code repo enforces this. Older documents that name open-tamil as a dependency are out of date on that
+point.
+
+**3. One container image.** The code repo builds one image for every head. The alpha API runs from it as a
+Docker stack on a self-hosted VM, privately first. Anything public comes later and needs a contract change,
+because the contract rules out a UI and anonymous access.
+
+- No split into several images until something needs its own, such as the public app's database.
+- **Not published yet.** Publishing to a registry waits for a written source offer for the GPL and LGPL
+  system packages in the image, and a record of each image's digest (critic, code PR #43).
+- D-013's Tailscale Funnel idea for public access is not settled and should be looked at again then.
+
+*Status: active on merge.* *Links: D-013, D-035,
+[code PR #43](https://github.com/ief-global/thamizh-mcp/pull/43),
+[code PR #44](https://github.com/ief-global/thamizh-mcp/pull/44).*

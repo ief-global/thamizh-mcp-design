@@ -106,7 +106,8 @@ Rules:
    `develop` that Saran merges, at milestones. In `ief-web`, that merge deploys production. After
    each such merge, bring `develop` level with `main`, so GitHub doesn't show `develop` as behind
    (`ief-web`'s `WORKFLOW.md` does the same). On `develop`:
-   `git merge --ff-only origin/main`, then push.
+   `git merge --ff-only origin/main`, then push. Merge the PR with a merge commit, not a squash: a
+   squash makes that step fail. While the PR is in review, push only its fixes to `develop` (D-037).
 2. **Push straight to `develop`** *(Saran, 2026-11-30)*. Don't make a branch of your own. Pull first
    with `git pull --rebase origin develop`, so other sessions' commits come before yours. If the push
    is rejected because someone pushed first, pull again and push again. If GitHub refuses you write

@@ -48,7 +48,7 @@
 
 | Field | Tier | Chosen source | Cross-check | Failure mode |
 |---|---|---|---|---|
-| normalized | — | open-tamil (NFC + grapheme split) | Nisaba (only if needed) | reject non-Tamil input with clear error |
+| normalized | — | own code: NFC + letter split (D-037) | Nisaba (only if needed) | reject non-Tamil input with clear error |
 | origin.class | evolving+anchor | **AS BUILT:** en.wiktionary etymology templates (D-015, primary) → Pavanar–Neelambikai lexicon listing (D-032: evidence of borrowing only, never names a language) → Google Dakshina English-loan artifact (anchor, gated) → Tholkappiyam orthographic rules. *Planned but NOT wired:* Thamizhi Validator, Kaggle loanword set | **Tholkappiyam** four-class rule; per-SENSE origin for homographs (D-015) | `class: "unknown"` + evidence collected so far |
 | origin.borrowed_from | evolving | loanword datasets | Indo-Aryan loanword scholarship (cite as contestable) | `null` + gap note |
 | lemma / root | anchor | ThamizhiMorph FST via flookup | open-tamil stemmer | no analysis → gap; never guess a lemma |
@@ -85,9 +85,9 @@ Access notes (Phase 1 to make concrete): ~~Madras Lexicon has no official API �
 
 ## 7. Stack decision
 
-- **Committed: Python core + FastMCP, in-process.** The whole grounding stack (ThamizhiMorph/foma,  open-tamil, Stanza) is Python or native binary; no IPC boundary.
+- **Committed: Python core + FastMCP, in-process.** The whole grounding stack (ThamizhiMorph/foma, Stanza) is Python or native binary; no IPC boundary.
 - **Packaging: uv** (pyproject.toml + uv.lock) — uvx-friendly for later MCP distribution.
-- **Python deps:** fastmcp, httpx, anyio, pydantic, open-tamil, stanza (trim/defer on the single-word path per hosting plan). **System dep:** foma/flookup (documented in README + Dockerfile; not pip-installable).
+- **Python deps:** fastmcp, httpx, anyio, pydantic, stanza (trim/defer on the single-word path per hosting plan). **System dep:** foma/flookup (documented in README + Dockerfile; not pip-installable).
 - **Rejected:** TS MCP SDK + separate Python service (IPC for no benefit). Reopen only on a hard constraint.
 - **Transport:** stdio (local v1) → streamable HTTP (Cloud Run, per `thamizh-mcp-hosting-plan.md`).
 - **Concurrency (Phase 3 rule):** flookup subprocess + sync libs wrapped in `anyio.to_thread.run_sync`;
@@ -96,7 +96,7 @@ Access notes (Phase 1 to make concrete): ~~Madras Lexicon has no official API �
 ## 8. Architecture sketch
 
 ```
-input word → normalize (open-tamil)
+input word → normalize (own code)
   → knowledge store (SQLite cache: hit? serve with provenance)
   → miss: source adapters (uniform interface: word → fields + provenance + tier)
       anchors: ThamizhiMorph(flookup) · Madras Lexicon · Tholkappiyam rule table · TVA கலைச்சொல்
