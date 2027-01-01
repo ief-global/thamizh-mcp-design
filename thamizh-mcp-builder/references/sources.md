@@ -40,7 +40,8 @@ so they need *no per-word maintenance* — the FST generates millions of forms f
 - Validates whether a string is a well-formed **pure Tamil** word — a strong native-vs-borrowed signal (a word that fails pure-Tamil validation is a borrowing candidate). GitHub `sarves/thamizhi-validator`.
 
 ### open-tamil (Ezhil Language Foundation)
-- Lightweight stemmer, `get_letters` (correct multi-codepoint Tamil grapheme splitting), transliteration, encoding converters. `github.com/Ezhil-Language-Foundation/open-tamil`, pip-installable. Good for normalization and as a fallback stemmer.
+- Lightweight stemmer, `get_letters` (correct multi-codepoint Tamil grapheme splitting), transliteration, encoding converters. `github.com/Ezhil-Language-Foundation/open-tamil`, pip-installable.
+- **Do not add it as a dependency (D-037).** The package says MIT but contains GPL v3 modules, and importing it loads them. Take only files released under MIT, with their notice.
 
 ---
 
@@ -150,7 +151,7 @@ Portuguese/Urdu/Marathi/Telugu loans, where "no attested equivalent" is a freque
 
 ## 7. Supporting utilities
 
-- **Normalization & grapheme splitting:** open-tamil `get_letters`; Google **Nisaba** (`google-research/nisaba`)
+- **Normalization & grapheme splitting:** the code repo's `letters.py` (D-037); Google **Nisaba** (`google-research/nisaba`)
   for Brahmic normalization. Do this first — bad normalization corrupts every downstream lookup.
 - **Transliteration:** AI4Bharat Xlit, Aksharamukha (has an API) — for romanized I/O and English-loanword matching.
 - **POS corpora / treebanks:** AU-KBC POS corpus, Universal Dependencies Tamil treebank — for evaluating POS output.

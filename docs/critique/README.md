@@ -25,13 +25,13 @@ the target and the code repo's `CLAUDE.md` wins for current state; the disagreem
 
 ## Review protocol
 
-1. The developer opens the PR, writes the review request in the PR description or first comment
+1. The developer pushes to `develop`, opens the PR from `develop` into `main` (D-037), writes the review request in the PR description or first comment
    (parts below), and applies `critic:ready`.
 2. The critic reviews the PR at its head SHA: reads the diff, relevant tests and docs, and runs
    available checks. The critic posts **one GitHub review on the PR** with a verdict, findings and
    answers; file/line evidence goes in inline comments where useful. The critic sets
    `critic:blocked` or `critic:signed-off`. The critic **does not approve or merge**.
-3. The developer replies in the review threads, pushes fixes, resolves or answers the threads, and
+3. The developer replies in the review threads, pushes fixes (and nothing else) to `develop`, resolves or answers the threads, and
    sets `dev:fixed` (and `critic:ready` for another round).
 4. The critic re-reviews only the new head and updates the review and labels.
 5. Saran reads the PR and the critic's sign-off, then approves and merges. Where branch protection

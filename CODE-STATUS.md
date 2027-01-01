@@ -2,9 +2,9 @@
 
 > Read-across from the **code side** so the design side can see the real state of the server without
 > reading the repo. Mirror of the code repo's `CLAUDE.md` "Current state" — if the two disagree, the
-> code repo wins and this needs updating. Last updated **2026-12-31**: code PR #40 is merged into
-> `develop`. `main` still has the old lists and 442 tests until `develop` is promoted.
-> Code: `github.com/ief-global/thamizh-mcp` (`develop`). **513 tests pass** (the FST tests skip without live foma). CI runs them on every PR; `ci-ok` is the required check on `main`.
+> code repo wins and this needs updating. Last updated **2027-01-01**: `main` has the
+> alpha API and the D-032 lexicon (513 tests). `develop` adds the container stack and `letters.py` (code PR #44).
+> Code: `github.com/ief-global/thamizh-mcp` (`develop`). **535 tests pass** (the FST tests skip without live foma). CI runs them on every PR; `ci-ok` is the required check on `main`.
 
 ## Shape
 
@@ -22,7 +22,8 @@ changes, which validated that design).
 `enrich_word` `explain_formation` `explain_grammar` `refresh_sources`. Only optional
 `validate_pure_tamil`/`generate_forms`/`transliterate` remain from blueprint §6.
 
-Live at **http://minnaham:8080** (systemd, 24/7). Terminals cannot shape Tamil — use the browser.
+The earlier self-hosted web instance is retired. The alpha API goes onto a new VM next. Terminals cannot shape
+Tamil — use the browser.
 
 ## Measured quality — 108-word everyday sweep (re-measured 2026-12-30)
 

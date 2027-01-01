@@ -6,15 +6,16 @@
 > comes next, so a session sees the whole stream in one place. Where a line here is copied, the code
 > repo wins.
 
-**Last updated:** 2026-12-31 (code PR #40 merged into `develop`; D-036)
+**Last updated:** 2027-01-01 (code PRs #43 and #44; D-037)
 
 ## Status
 
-🔄 Alpha 0.1 is merged into the code repo's `develop` (PR #40, 2026-12-31): the token-gated REST API and
-the pinned D-032 A/B lexicon. The critic signed off `914378d`; the follow-ups were added in `079a23f`,
-which the critic has not re-reviewed. 513 tests pass. Not yet promoted to `main` or deployed. Saran
+🔄 Alpha 0.1 is on the code repo's `main` (PR #42, 2026-12-31): the token-gated REST API and the pinned
+D-032 A/B lexicon. The critic signed off `914378d`; the follow-ups were added in `079a23f`, which the
+critic has not re-reviewed. The container stack is signed off and on `develop` (PR #43). Code PR #44 takes
+it to `main` and removes open-tamil; it waits for the critic. 535 tests pass there. Not deployed yet. Saran
 accepted the product contract on 2026-12-30 (`docs/product/PRODUCT-CONTRACT.md`). The latest decision is
-D-036.
+D-037.
 Ruling (b) and the Pali question wait on Saran. Version 0.1.0, no release yet.
 
 ## Facts
@@ -24,12 +25,12 @@ code repo's `develop`.
 
 | Fact | Value |
 |---|---|
-| Tools and tests | 9 MCP tools, plus web/REST, the alpha API and a CLI over one engine. 513 tests pass; the FST tests skip without a live foma install (2026-12-31) |
+| Tools and tests | 9 MCP tools, plus web/REST, the alpha API and a CLI over one engine. 535 tests pass; the FST tests skip without a live foma install (2027-01-01) |
 | Everyday sweep (108 words) | Origin 75 correct, 29 honest `unknown`, 2 wrong (காலம், பட்டன்), 2 disputed. Offline: 58, 44, 4 and 2. Formation 26 of 29 in scope decoded, all rebuild (`CODE-STATUS.md`, 2026-12-30) |
 | Pinned classical texts | Tholkappiyam 1,602 நூற்பா, Nannūl 462, from Project Madurai (`thamizh-ai` `status.json`, verified 2026-11-25) |
-| Latest decision | D-036, 2026-12-31: what the page check means for a typeset PDF; two eval keys re-grounded |
+| Latest decision | D-037, 2027-01-01: one reviewed PR into `main`; no GPL dependencies; one container image |
 | Critic review | Code PR #40: **signed off with follow-ups** by `dsh-critic[bot]` on 2026-12-30; F1, F2, F4, F5 and F7–F9 done in the PR; F3 and F6 open (Known gaps 8) |
-| Branches | In `thamizh-mcp` and this repo, `develop` is ahead of `main` (alpha API, D-034 to D-036). Last promotions: code repo PR #38 (2026-11-25), design repo PR #24 (2026-11-29) |
+| Branches | In `thamizh-mcp`, `develop` is ahead of `main` (code PR #44). Last promotions: code repo PR #42 and design repo PR #28 (2026-12-31) |
 | CI and protection | CI runs the suite on every PR; `ci-ok` is the required check on `main`; `main` is PR-only, no force push, no delete (code repo `CLAUDE.md`) |
 | Release | Version 0.1.0. No published release |
 
@@ -45,13 +46,12 @@ guess these; they stay marked open until he rules.
    ruled.
 3. **The sweep's expected labels** are assessments, not authority, and need Saran's eye
    (`CODE-STATUS.md`).
-4. **Promote `develop` to `main`,** code repo first, then the site, because the site describes the new
-   source and its `main` deploys the live site.
+4. **The VM for the alpha,** with Docker and Compose. The deploy waits for it.
 
 ## Next actions
 
-**Alpha API first (Saran, 2026-12-29).** Code PR #40 is merged into `develop`. Next: promote it to
-`main`, then put the API onto the VM with the code repo's
+**Alpha API first (Saran, 2026-12-29).** The API and its container stack are built. Next: merge code
+PR #44 into `main`, then deploy the stack from `main` on the VM with the code repo's
 `docs/runbook-alpha.md`. The full Neelambikai work is a later build task once its transcription is
 page-verified (D-033). See `DECISIONS.md` D-032, D-033, D-035 and
 `sources/lexicon/pavanar-neelambikai/README.md`. The code repo's build order below still applies to
@@ -94,8 +94,8 @@ From `CODE-STATUS.md` "Not done" unless marked.
 
 ## Decisions
 
-Grammar and design decisions are in [`DECISIONS.md`](../DECISIONS.md), D-001 to D-036 as of
-2026-12-31. Rows here are only for how this stream is run.
+Grammar and design decisions are in [`DECISIONS.md`](../DECISIONS.md), D-001 to D-037 as of
+2027-01-01. Rows here are only for how this stream is run.
 
 | Date | Decision | Why |
 |---|---|---|
@@ -113,3 +113,4 @@ Grammar and design decisions are in [`DECISIONS.md`](../DECISIONS.md), D-001 to 
 | 2026-12-30 | Claude Code (cloud session) | Built the alpha API and the lexicon swap (code PR #40, CI green); aligned this repo and the site; recorded D-034; wrote the critic's review request |
 | 2026-12-30 | DeepSeek (critic, DSH Desktop) | Posted the code PR #40 review as `dsh-critic[bot]` (signed off with follow-ups); migrated reviews to PR threads; removed the request/review files; recorded D-035 |
 | 2026-12-31 | Claude Code (cloud session) | Answered the PR #40 review (`079a23f`), merged by Saran; recorded the critic's rulings as D-036; re-grounded two eval keys and the examples that used the retired lists |
+| 2027-01-01 | Claude Code (cloud session) | Built the container stack (code PR #43, signed off and merged); replaced open-tamil (code PR #44); recorded D-037 |
